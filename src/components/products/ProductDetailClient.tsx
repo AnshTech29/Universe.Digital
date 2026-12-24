@@ -99,7 +99,7 @@ export function ProductDetailClient({ product }: ProductDetailProps) {
                   type="button"
                   onClick={() => setSelectedImg(i)}
                   className={`overflow-hidden rounded-xl border-2 transition-all ${
-                    selectedImg === i ? "border-[#FF6A00]" : "border-transparent opacity-70 hover:opacity-100"
+                    selectedImg === i ? "border-[#FF9933]" : "border-transparent opacity-70 hover:opacity-100"
                   }`}
                 >
                   <img src={img.imageUrl} alt={img.altText} className="h-16 w-20 object-cover" />

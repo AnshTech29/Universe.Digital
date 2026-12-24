@@ -52,7 +52,7 @@ function TrackOrderContent() {
       <Navbar />
       <main className="mx-auto max-w-2xl px-4 py-14 space-y-8">
         <div className="text-center">
-          <PackageSearch className="mx-auto h-10 w-10 text-[#FF6A00]" />
+          <PackageSearch className="mx-auto h-10 w-10 text-[#FF9933]" />
           <h1 className="mt-3 text-3xl font-bold">Track Your Order</h1>
           <p className="mt-1 text-sm text-zinc-400">Enter your Universe.Digital order number (e.g. UD-2026-...)</p>
         </div>
@@ -69,12 +69,12 @@ function TrackOrderContent() {
             value={orderNumber}
             onChange={(e) => setOrderNumber(e.target.value)}
             placeholder="Order Number (e.g. UD-2026-A1B2C3)"
-            className="flex-1 rounded-xl border border-[#292929] bg-[#141414] px-4 py-3 text-sm outline-none focus:border-[#FF6A00]"
+            className="flex-1 rounded-xl border border-[#292929] bg-[#141414] px-4 py-3 text-sm outline-none focus:border-[#FF9933]"
           />
           <button
             type="submit"
             disabled={loading}
-            className="rounded-xl bg-[#FF6A00] px-6 py-3 text-sm font-semibold text-white hover:bg-[#e55f00]"
+            className="rounded-xl bg-[#FF9933] px-6 py-3 text-sm font-semibold text-white hover:bg-[#E67E00]"
           >
             {loading ? "Checking..." : "Track"}
           </button>
@@ -95,7 +95,7 @@ function TrackOrderContent() {
               </div>
               <div className="text-right">
                 <div className="text-xs text-zinc-400">Status</div>
-                <div className="text-sm font-bold text-[#FF9D42]">{order.fulfillmentStatus}</div>
+                <div className="text-sm font-bold text-[#FFC15E]">{order.fulfillmentStatus}</div>
               </div>
             </div>
 
@@ -123,7 +123,7 @@ function TrackOrderContent() {
                   <span>{formatINR(item.unitPrice * item.quantity)}</span>
                 </div>
               ))}
-              <div className="flex justify-between font-bold pt-2 text-[#FF9D42]">
+              <div className="flex justify-between font-bold pt-2 text-[#FFC15E]">
                 <span>Total</span>
                 <span>{formatINR(order.totalAmount)}</span>
               </div>

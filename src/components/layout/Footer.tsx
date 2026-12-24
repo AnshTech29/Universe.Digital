@@ -11,12 +11,12 @@ export function Footer() {
           {/* Brand Column */}
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF6A00] to-[#FF9D42] font-bold text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF9933] to-[#FFC15E] font-extrabold text-black">
                 U
               </div>
               <div>
                 <div className="font-bold text-white text-lg">
-                  Universe<span className="text-[#FF6A00]">.Digital</span>
+                  Universe<span className="text-[#FF9933]">.Digital</span>
                 </div>
                 <div className="text-[11px] uppercase tracking-wider text-zinc-500">
                   {SITE_CONFIG.legalStoreName}
@@ -25,7 +25,7 @@ export function Footer() {
             </div>
             <p className="text-sm leading-relaxed">{SITE_CONFIG.description}</p>
             <div className="inline-flex items-center gap-2 rounded-full border border-[#292929] bg-[#141414] px-3 py-1.5 text-xs text-white">
-              <Star className="h-3.5 w-3.5 fill-[#FF9D42] text-[#FF9D42]" />
+              <Star className="h-3.5 w-3.5 fill-[#FFC15E] text-[#FFC15E]" />
               <span>
                 <strong>{SITE_CONFIG.rating.score}</strong> ({SITE_CONFIG.rating.reviewCount} Google Reviews)
               </span>
@@ -37,32 +37,32 @@ export function Footer() {
             <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Categories</h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/category/gaming" className="hover:text-[#FF9D42]">
+                <Link href="/category/gaming" className="hover:text-[#FFC15E]">
                   Gaming Laptops (ROG & TUF)
                 </Link>
               </li>
               <li>
-                <Link href="/category/business" className="hover:text-[#FF9D42]">
-                  Business & Zenbook OLED
+                <Link href="/category/business" className="hover:text-[#FFC15E]">
+                  Working & Zenbook OLED
                 </Link>
               </li>
               <li>
-                <Link href="/category/creator" className="hover:text-[#FF9D42]">
+                <Link href="/category/creator" className="hover:text-[#FFC15E]">
                   Creator & ProArt Studio
                 </Link>
               </li>
               <li>
-                <Link href="/category/student" className="hover:text-[#FF9D42]">
+                <Link href="/category/student" className="hover:text-[#FFC15E]">
                   Student & Vivobook Series
                 </Link>
               </li>
               <li>
-                <Link href="/category/desktops" className="hover:text-[#FF9D42]">
+                <Link href="/category/desktops" className="hover:text-[#FFC15E]">
                   Custom Desktops & Workstations
                 </Link>
               </li>
               <li>
-                <Link href="/category/accessories" className="hover:text-[#FF9D42]">
+                <Link href="/category/accessories" className="hover:text-[#FFC15E]">
                   GPUs & Peripherals
                 </Link>
               </li>
@@ -120,19 +120,19 @@ export function Footer() {
           <div className="space-y-3 text-sm">
             <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Visit Our Showroom</h3>
             <p className="flex items-start gap-2.5">
-              <MapPin className="h-4 w-4 shrink-0 text-[#FF6A00] mt-0.5" />
+              <MapPin className="h-4 w-4 shrink-0 text-[#FF9933] mt-0.5" />
               <span>
                 {SITE_CONFIG.address.line1}, {SITE_CONFIG.address.landmark}, {SITE_CONFIG.address.city},{" "}
                 {SITE_CONFIG.address.state} {SITE_CONFIG.address.pincode}
               </span>
             </p>
             <p className="flex items-center gap-2.5">
-              <Clock className="h-4 w-4 shrink-0 text-[#FF6A00]" />
+              <Clock className="h-4 w-4 shrink-0 text-[#FF9933]" />
               <span>{SITE_CONFIG.hours.summary}</span>
             </p>
             <p className="flex items-center gap-2.5">
-              <Phone className="h-4 w-4 shrink-0 text-[#FF6A00]" />
-              <a href={SITE_CONFIG.contact.phoneHref} className="text-white hover:text-[#FF9D42]">
+              <Phone className="h-4 w-4 shrink-0 text-[#FF9933]" />
+              <a href={SITE_CONFIG.contact.phoneHref} className="text-white hover:text-[#FFC15E]">
                 {SITE_CONFIG.contact.phoneDisplay}
               </a>
             </p>
@@ -141,7 +141,7 @@ export function Footer() {
                 href={SITE_CONFIG.contact.whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#FF6A00] px-4 py-2 text-xs font-semibold text-white hover:bg-[#e55f00]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#FF9933] px-4 py-2 text-xs font-bold text-black hover:bg-[#FFC15E]"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
                 WhatsApp Store Team

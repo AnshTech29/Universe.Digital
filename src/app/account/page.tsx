@@ -67,7 +67,7 @@ export default function AccountPage() {
 
         <section>
           <h2 className="mb-4 flex items-center gap-2 text-xl font-bold">
-            <Package className="h-5 w-5 text-[#FF6A00]" /> Order History
+            <Package className="h-5 w-5 text-[#FF9933]" /> Order History
           </h2>
           {loading ? (
             <div className="h-32 animate-pulse rounded-2xl bg-[#141414]" />
@@ -76,7 +76,7 @@ export default function AccountPage() {
               <p className="text-zinc-400">You haven’t placed any orders yet.</p>
               <Link
                 href="/catalog"
-                className="mt-4 inline-block rounded-xl bg-[#FF6A00] px-5 py-2.5 text-sm font-semibold text-white"
+                className="mt-4 inline-block rounded-xl bg-[#FF9933] px-5 py-2.5 text-sm font-semibold text-white"
               >
                 Explore Products
               </Link>
@@ -94,7 +94,7 @@ export default function AccountPage() {
                     </div>
                     <div className="flex items-center gap-2 text-xs">
                       <span className="rounded-full bg-white/10 px-2.5 py-1">{o.paymentStatus}</span>
-                      <span className="rounded-full bg-[#FF6A00]/20 px-2.5 py-1 text-[#FF9D42]">
+                      <span className="rounded-full bg-[#FF9933]/20 px-2.5 py-1 text-[#FFC15E]">
                         {o.fulfillmentStatus}
                       </span>
                     </div>
@@ -111,7 +111,7 @@ export default function AccountPage() {
                   </div>
                   <div className="mt-3 pt-2 border-t border-[#292929] flex justify-between font-bold text-sm">
                     <span>Total</span>
-                    <span className="text-[#FF9D42]">{formatINR(o.totalAmount)}</span>
+                    <span className="text-[#FFC15E]">{formatINR(o.totalAmount)}</span>
                   </div>
                 </div>
               ))}

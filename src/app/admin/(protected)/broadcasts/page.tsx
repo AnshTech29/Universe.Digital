@@ -165,7 +165,7 @@ export default function AdminBroadcastsPage() {
               onClick={() => setChannel("EMAIL")}
               className={`flex items-center justify-center gap-2 rounded-xl border py-2.5 text-sm font-semibold ${
                 channel === "EMAIL"
-                  ? "border-[#FF6A00] bg-[#FF6A00]/15 text-white"
+                  ? "border-[#FF9933] bg-[#FF9933]/15 text-white"
                   : "border-zinc-800 text-zinc-400"
               }`}
             >
@@ -231,8 +231,8 @@ export default function AdminBroadcastsPage() {
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 text-xs hover:border-[#FF6A00]">
-              <Paperclip className="h-3.5 w-3.5 text-[#FF6A00]" />
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 text-xs hover:border-[#FF9933]">
+              <Paperclip className="h-3.5 w-3.5 text-[#FF9933]" />
               <span>{attachmentName || "Attach Image or PDF Catalog"}</span>
               <input type="file" accept="image/*,application/pdf" onChange={handleAttachment} className="hidden" />
             </label>
@@ -245,7 +245,7 @@ export default function AdminBroadcastsPage() {
           <button
             type="submit"
             disabled={sending}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6A00] py-3 text-sm font-semibold text-white hover:bg-[#e55f00] disabled:opacity-50"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF9933] py-3 text-sm font-semibold text-white hover:bg-[#E67E00] disabled:opacity-50"
           >
             <Send className="h-4 w-4" />
             {sending ? "Sending Campaign..." : "Send Broadcast Campaign"}
@@ -268,7 +268,7 @@ export default function AdminBroadcastsPage() {
               <img src={attachmentUrl} alt="Attachment" className="max-h-44 rounded-xl object-cover" />
             )}
             {attachmentUrl && attachmentType === "PDF" && (
-              <div className="rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs text-[#FF9D42]">
+              <div className="rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs text-[#FFC15E]">
                 PDF Attached: {attachmentName}
               </div>
             )}
@@ -293,7 +293,7 @@ export default function AdminBroadcastsPage() {
                   <div className="space-x-2">
                     <span className="text-emerald-400 font-semibold">{c.sentCount} sent</span>
                     <span className="text-red-400">{c.failedCount} failed</span>
-                    <span className="rounded-full bg-[#FF6A00]/20 px-2.5 py-0.5 text-[#FF9D42]">{c.status}</span>
+                    <span className="rounded-full bg-[#FF9933]/20 px-2.5 py-0.5 text-[#FFC15E]">{c.status}</span>
                   </div>
                 </div>
                 {c.recipients.length > 0 && (

@@ -87,7 +87,7 @@ export default function SellYourDevicePage() {
       <Navbar />
       <main className="mx-auto max-w-3xl px-4 py-12">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FF6A00]/15 text-[#FF6A00]">
+          <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FF9933]/15 text-[#FF9933]">
             <RefreshCw className="h-6 w-6" />
           </div>
           <h1 className="text-3xl font-bold sm:text-4xl">Sell or Trade In Your Device</h1>
@@ -101,7 +101,7 @@ export default function SellYourDevicePage() {
             <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400" />
             <h2 className="text-2xl font-bold">Request Received!</h2>
             <p className="text-sm text-zinc-300">
-              Reference ID: <strong className="text-[#FF9D42]">{submittedRef}</strong>
+              Reference ID: <strong className="text-[#FFC15E]">{submittedRef}</strong>
             </p>
             <p className="text-xs text-zinc-400">
               Our store team will review your device photos and contact you with an evaluation offer.
@@ -116,14 +116,14 @@ export default function SellYourDevicePage() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Full Name"
-                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF6A00]"
+                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF9933]"
               />
               <input
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Phone / WhatsApp"
-                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF6A00]"
+                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF9933]"
               />
               <input
                 required
@@ -131,7 +131,7 @@ export default function SellYourDevicePage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Email Address"
-                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF6A00]"
+                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF9933]"
               />
             </div>
 
@@ -152,35 +152,35 @@ export default function SellYourDevicePage() {
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
                 placeholder="Brand (e.g. ASUS, Dell)"
-                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF6A00]"
+                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF9933]"
               />
               <input
                 required
                 value={model}
                 onChange={(e) => setModel(e.target.value)}
                 placeholder="Model (e.g. ROG Strix G15)"
-                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF6A00]"
+                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF9933]"
               />
               <input
                 required
                 value={processor}
                 onChange={(e) => setProcessor(e.target.value)}
                 placeholder="Processor (e.g. Ryzen 7 / i7)"
-                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF6A00]"
+                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF9933]"
               />
               <input
                 required
                 value={ram}
                 onChange={(e) => setRam(e.target.value)}
                 placeholder="RAM (e.g. 16GB)"
-                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF6A00]"
+                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF9933]"
               />
               <input
                 required
                 value={storage}
                 onChange={(e) => setStorage(e.target.value)}
                 placeholder="Storage (e.g. 512GB SSD)"
-                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF6A00]"
+                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF9933]"
               />
               <select
                 value={age}
@@ -210,7 +210,7 @@ export default function SellYourDevicePage() {
                 value={expectedPrice}
                 onChange={(e) => setExpectedPrice(e.target.value)}
                 placeholder="Expected Price (INR)"
-                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF6A00]"
+                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF9933]"
               />
             </div>
 
@@ -220,15 +220,15 @@ export default function SellYourDevicePage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Describe battery health, box/charger availability, warranty remaining, or any scratches..."
-              className="w-full rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF6A00]"
+              className="w-full rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF9933]"
             />
 
             <div>
               <label className="mb-2 block text-xs font-semibold text-zinc-400">
                 Upload Device Photos (JPG / PNG / WEBP)
               </label>
-              <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#292929] bg-[#090909] p-5 text-sm text-zinc-400 hover:border-[#FF6A00]">
-                <Upload className="h-4 w-4 text-[#FF6A00]" />
+              <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#292929] bg-[#090909] p-5 text-sm text-zinc-400 hover:border-[#FF9933]">
+                <Upload className="h-4 w-4 text-[#FF9933]" />
                 <span>{uploading ? "Uploading..." : "Click to upload device photos"}</span>
                 <input type="file" multiple accept="image/*" onChange={handleFileUpload} className="hidden" />
               </label>
@@ -253,7 +253,7 @@ export default function SellYourDevicePage() {
             <button
               type="submit"
               disabled={submitting || uploading}
-              className="w-full rounded-xl bg-[#FF6A00] py-3.5 text-sm font-semibold text-white hover:bg-[#e55f00] disabled:opacity-50"
+              className="w-full rounded-xl bg-[#FF9933] py-3.5 text-sm font-semibold text-white hover:bg-[#E67E00] disabled:opacity-50"
             >
               {submitting ? "Submitting Request..." : "Submit Device for Valuation"}
             </button>

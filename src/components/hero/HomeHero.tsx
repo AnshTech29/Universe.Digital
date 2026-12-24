@@ -43,8 +43,8 @@ export function HomeHero() {
   return (
     <section className="relative overflow-hidden bg-[#090909] pt-10 pb-16 sm:pt-16 sm:pb-24">
       {/* Subtle radial burnt orange ambient glow matching reference */}
-      <div className="pointer-events-none absolute -top-32 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-[#FF6A00]/15 blur-[140px]" />
-      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#FF6A00]/10 to-transparent" />
+      <div className="pointer-events-none absolute -top-32 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-[#FF9933]/15 blur-[140px]" />
+      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#FF9933]/10 to-transparent" />
 
       <div className="relative mx-auto max-w-7xl px-4">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
@@ -56,7 +56,7 @@ export function HomeHero() {
             transition={{ duration: 0.4 }}
             className="lg:col-span-6 space-y-6"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#FF6A00]/35 bg-[#FF6A00]/10 px-3.5 py-1.5 text-xs font-semibold tracking-wider text-[#FF9D42]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#FF9933]/35 bg-[#FF9933]/10 px-3.5 py-1.5 text-xs font-semibold tracking-wider text-[#FFC15E]">
               <Sparkles className="h-3.5 w-3.5" />
               {slide.badge}
             </div>
@@ -72,13 +72,13 @@ export function HomeHero() {
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <Link
                 href={slide.href}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FF6A00] to-[#FF9D42] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_30px_rgba(255,106,0,0.35)] transition-transform hover:scale-[1.02]"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FF9933] to-[#FFC15E] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_30px_rgba(255,106,0,0.35)] transition-transform hover:scale-[1.02]"
               >
                 Explore Products <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/catalog?sort=featured"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#292929] bg-[#141414] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#FF6A00]/60"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#292929] bg-[#141414] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#FF9933]/60"
               >
                 Find Your Perfect Laptop
               </Link>
@@ -87,17 +87,17 @@ export function HomeHero() {
             {/* Trust Indicators */}
             <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-3 border-t border-[#292929]">
               <div className="flex items-center gap-2 text-xs text-zinc-300">
-                <Star className="h-4 w-4 fill-[#FF9D42] text-[#FF9D42] shrink-0" />
+                <Star className="h-4 w-4 fill-[#FFC15E] text-[#FFC15E] shrink-0" />
                 <span>
                   <strong className="text-white">{SITE_CONFIG.rating.score} ★</strong> ({SITE_CONFIG.rating.reviewCount} Reviews)
                 </span>
               </div>
               <div className="flex items-center gap-2 text-xs text-zinc-300">
-                <ShieldCheck className="h-4 w-4 text-[#FF6A00] shrink-0" />
+                <ShieldCheck className="h-4 w-4 text-[#FF9933] shrink-0" />
                 <span>100% Genuine Brand Warranty</span>
               </div>
               <div className="flex items-center gap-2 text-xs text-zinc-300">
-                <CheckCircle2 className="h-4 w-4 text-[#FF6A00] shrink-0" />
+                <CheckCircle2 className="h-4 w-4 text-[#FF9933] shrink-0" />
                 <span>In-Store & Kerbside Pickup</span>
               </div>
             </div>
@@ -123,10 +123,10 @@ export function HomeHero() {
                 {/* Floating Spec Chip */}
                 <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-black/75 px-4 py-3 backdrop-blur-md">
                   <div className="flex items-center gap-2 text-xs font-medium text-white">
-                    <Cpu className="h-4 w-4 text-[#FF6A00]" />
+                    <Cpu className="h-4 w-4 text-[#FF9933]" />
                     <span>{slide.specLabel}</span>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#FF9D42]">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#FFC15E]">
                     <Zap className="h-3.5 w-3.5" /> Live Inventory Ready
                   </span>
                 </div>
@@ -141,7 +141,7 @@ export function HomeHero() {
                   type="button"
                   onClick={() => setActive(idx)}
                   className={`h-2 rounded-full transition-all ${
-                    active === idx ? "w-8 bg-[#FF6A00]" : "w-2 bg-zinc-700 hover:bg-zinc-500"
+                    active === idx ? "w-8 bg-[#FF9933]" : "w-2 bg-zinc-700 hover:bg-zinc-500"
                   }`}
                   aria-label={`Show slide ${idx + 1}`}
                 />

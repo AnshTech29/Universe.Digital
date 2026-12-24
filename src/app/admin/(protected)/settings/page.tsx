@@ -83,7 +83,7 @@ export default function AdminSettingsPage() {
             type="checkbox"
             checked={announcementEnabled}
             onChange={(e) => setAnnouncementEnabled(e.target.checked)}
-            className="accent-[#FF6A00]"
+            className="accent-[#FF9933]"
           />
           Enable announcement bar
         </label>
@@ -92,7 +92,7 @@ export default function AdminSettingsPage() {
           onChange={(e) => setAnnouncementText(e.target.value)}
           className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2.5 outline-none"
         />
-        <button type="submit" className="rounded-xl bg-[#FF6A00] px-5 py-2.5 text-xs font-semibold text-white">
+        <button type="submit" className="rounded-xl bg-[#FF9933] px-5 py-2.5 text-xs font-semibold text-white">
           Save Announcement
         </button>
       </form>
@@ -117,7 +117,7 @@ export default function AdminSettingsPage() {
             <button
               type="button"
               onClick={handleSaveBanners}
-              className="rounded-xl bg-[#FF6A00] px-5 py-2 text-xs font-semibold text-white hover:bg-[#e55f00]"
+              className="rounded-xl bg-[#FF9933] px-5 py-2 text-xs font-semibold text-white hover:bg-[#E67E00]"
             >
               Publish Banners Live
             </button>
@@ -129,7 +129,7 @@ export default function AdminSettingsPage() {
             <div key={b.id} className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 space-y-3 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-md bg-[#FF6A00]/20 px-2 py-0.5 font-mono text-[11px] text-[#FF9D42]">
+                  <span className="rounded-md bg-[#FF9933]/20 px-2 py-0.5 font-mono text-[11px] text-[#FFC15E]">
                     {b.slot}
                   </span>
                   <strong className="text-sm text-white">{b.title}</strong>
@@ -140,7 +140,7 @@ export default function AdminSettingsPage() {
                       type="checkbox"
                       checked={Boolean(b.customImageOnly)}
                       onChange={(e) => handleBannerChange(idx, { customImageOnly: e.target.checked })}
-                      className="accent-[#FF6A00]"
+                      className="accent-[#FF9933]"
                     />
                     Custom Image Only
                   </label>
@@ -149,7 +149,7 @@ export default function AdminSettingsPage() {
                       type="checkbox"
                       checked={b.enabled}
                       onChange={(e) => handleBannerChange(idx, { enabled: e.target.checked })}
-                      className="accent-[#FF6A00]"
+                      className="accent-[#FF9933]"
                     />
                     Enabled
                   </label>
@@ -185,8 +185,8 @@ export default function AdminSettingsPage() {
 
               <div className="flex flex-wrap items-center gap-3">
                 <img src={b.imageUrl} alt={b.title} className="h-12 w-20 rounded-lg object-cover border border-zinc-800" />
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-1.5 hover:border-[#FF6A00]">
-                  <Upload className="h-3.5 w-3.5 text-[#FF6A00]" />
+                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-1.5 hover:border-[#FF9933]">
+                  <Upload className="h-3.5 w-3.5 text-[#FF9933]" />
                   <span>Upload Banner Image</span>
                   <input
                     type="file"

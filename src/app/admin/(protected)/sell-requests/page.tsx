@@ -83,7 +83,7 @@ export default function AdminSellRequestsPage() {
                 </div>
                 <div className="text-right text-xs">
                   <div className="text-zinc-400">Expected: {formatINR(r.expectedPrice)}</div>
-                  <div className="font-semibold text-[#FF9D42]">{r.status}</div>
+                  <div className="font-semibold text-[#FFC15E]">{r.status}</div>
                 </div>
               </div>
 
@@ -124,7 +124,7 @@ export default function AdminSellRequestsPage() {
                   <button
                     type="button"
                     onClick={() => updateRequest(r.id, { convertToInventory: true })}
-                    className="rounded-lg bg-[#FF6A00] px-3.5 py-1.5 font-semibold text-white hover:bg-[#e55f00]"
+                    className="rounded-lg bg-[#FF9933] px-3.5 py-1.5 font-semibold text-white hover:bg-[#E67E00]"
                   >
                     Acquire & Add to Inventory
                   </button>

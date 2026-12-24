@@ -26,11 +26,11 @@ export default async function BrandsPage() {
             <Link
               key={b.id}
               href={`/catalog?brand=${b.slug}`}
-              className="rounded-2xl border border-[#292929] bg-[#141414] p-6 transition-all hover:border-[#FF6A00]/60"
+              className="rounded-2xl border border-[#292929] bg-[#141414] p-6 transition-all hover:border-[#FF9933]/60"
             >
               <div className="flex items-center justify-between">
                 <h2 className="text-xl font-bold">{b.name}</h2>
-                <span className="rounded-full bg-[#FF6A00]/15 px-3 py-1 text-xs font-semibold text-[#FF9D42]">
+                <span className="rounded-full bg-[#FF9933]/15 px-3 py-1 text-xs font-semibold text-[#FFC15E]">
                   {b._count.products} Product{b._count.products === 1 ? "" : "s"}
                 </span>
               </div>

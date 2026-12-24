@@ -156,7 +156,7 @@ export default function AdminProductsPage() {
         <button
           type="button"
           onClick={() => setShowModal(true)}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#FF6A00] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#e55f00]"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#FF9933] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#E67E00]"
         >
           <Plus className="h-4 w-4" /> Add New Product
         </button>
@@ -210,7 +210,7 @@ export default function AdminProductsPage() {
                   <button
                     type="button"
                     onClick={() => handleQuickStockZero(p.id, p.stockQuantity > 0 ? 0 : 5)}
-                    className="rounded-lg border border-zinc-700 px-2.5 py-1 hover:border-[#FF6A00]"
+                    className="rounded-lg border border-zinc-700 px-2.5 py-1 hover:border-[#FF9933]"
                   >
                     {p.stockQuantity > 0 ? "Set 0" : "Restock 5"}
                   </button>
@@ -354,14 +354,14 @@ export default function AdminProductsPage() {
                   type="checkbox"
                   checked={featured}
                   onChange={(e) => setFeatured(e.target.checked)}
-                  className="accent-[#FF6A00]"
+                  className="accent-[#FF9933]"
                 />
                 Feature on Homepage
               </label>
 
               <div>
-                <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-700 p-4 text-xs text-zinc-400 hover:border-[#FF6A00]">
-                  <Upload className="h-4 w-4 text-[#FF6A00]" />
+                <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-700 p-4 text-xs text-zinc-400 hover:border-[#FF9933]">
+                  <Upload className="h-4 w-4 text-[#FF9933]" />
                   <span>Upload Product Images</span>
                   <input type="file" multiple accept="image/*" onChange={handleImageUpload} className="hidden" />
                 </label>
@@ -377,7 +377,7 @@ export default function AdminProductsPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="w-full rounded-xl bg-[#FF6A00] py-3 text-sm font-semibold text-white hover:bg-[#e55f00]"
+                className="w-full rounded-xl bg-[#FF9933] py-3 text-sm font-semibold text-white hover:bg-[#E67E00]"
               >
                 {saving ? "Saving..." : "Save Product"}
               </button>

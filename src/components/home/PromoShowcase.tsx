@@ -30,13 +30,12 @@ export function PromoShowcase({ banners }: { banners: PromoBannerItem[] }) {
 
   return (
     <section className="mx-auto max-w-[96rem] px-4 py-6 lg:py-8 space-y-4">
-      {/* S1: Computech-inspired Split Hero (Side Offer Cards + Center 16:9 Offer Carousel) */}
+      {/* S1: Split Hero (Side Offer Cards + Center 16:9 Saffron Offer Carousel) */}
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:gap-4 items-stretch">
-        {/* Left Side Vertical Offer Banner */}
         {leftSide && (
           <Link
             href={leftSide.href}
-            className="hidden lg:flex lg:col-span-2 group relative overflow-hidden rounded-3xl border border-[#292929] bg-[#141414] flex-col justify-between"
+            className="hidden lg:flex lg:col-span-2 group relative overflow-hidden rounded-3xl border border-purple-500/35 bg-[#080812] flex-col justify-between"
           >
             {leftSide.customImageOnly ? (
               <img
@@ -51,31 +50,32 @@ export function PromoShowcase({ banners }: { banners: PromoBannerItem[] }) {
                   alt={leftSide.title}
                   className="absolute inset-0 h-full w-full object-cover opacity-55 transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-[#090909]/65 to-black/30" />
+                <div className="rgb-border-bar h-1 w-full relative z-20" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#05050C] via-[#05050C]/65 to-black/30" />
                 <div className="relative z-10 p-4 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#FF6A00] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-lg">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#FF007F] to-[#A855F7] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-lg">
                     <Flame className="h-3 w-3" /> {leftSide.badge}
                   </span>
                   {leftSide.discountTag && (
-                    <span className="rounded-md bg-white/15 px-2 py-0.5 text-[10px] font-bold text-[#FF9D42] backdrop-blur-md">
+                    <span className="rounded-md bg-cyan-400/20 px-2 py-0.5 text-[10px] font-bold text-[#00F5FF] backdrop-blur-md">
                       {leftSide.discountTag}
                     </span>
                   )}
                 </div>
-                <div className="relative z-10 p-4 space-y-2">
-                  <h3 className="text-base font-bold leading-snug text-white group-hover:text-[#FF9D42] transition-colors">
+                <div className="relative z-10 p-4 space-y-2 mt-auto">
+                  <h3 className="text-base font-bold leading-snug text-white group-hover:text-[#00F5FF] transition-colors">
                     {leftSide.title}
                   </h3>
-                  <p className="text-[11px] text-zinc-300">{leftSide.subtitle}</p>
+                  <p className="text-[11px] text-slate-300">{leftSide.subtitle}</p>
                   {leftSide.offerPrice && (
                     <div className="pt-1">
                       <span className="text-lg font-extrabold text-white">{leftSide.offerPrice}</span>
                       {leftSide.originalPrice && (
-                        <span className="ml-2 text-xs text-zinc-400 line-through">{leftSide.originalPrice}</span>
+                        <span className="ml-2 text-xs text-slate-400 line-through">{leftSide.originalPrice}</span>
                       )}
                     </div>
                   )}
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#FF9D42] pt-1">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#00F5FF] pt-1">
                     {leftSide.ctaText} <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 </div>
@@ -89,15 +89,11 @@ export function PromoShowcase({ banners }: { banners: PromoBannerItem[] }) {
           <div
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
-            className="lg:col-span-8 relative overflow-hidden rounded-3xl border border-[#292929] bg-[#141414] min-h-[340px] sm:min-h-[420px] lg:min-h-[460px] group shadow-[0_20px_70px_rgba(255,106,0,0.12)]"
+            className="lg:col-span-8 relative overflow-hidden rounded-3xl border border-[#292929] bg-[#141414] min-h-[340px] sm:min-h-[420px] lg:min-h-[460px] group shadow-[0_20px_70px_rgba(255,153,51,0.14)]"
           >
             {currentSlide.customImageOnly ? (
               <Link href={currentSlide.href} className="block h-full w-full">
-                <img
-                  src={currentSlide.imageUrl}
-                  alt={currentSlide.title}
-                  className="h-full w-full object-cover"
-                />
+                <img src={currentSlide.imageUrl} alt={currentSlide.title} className="h-full w-full object-cover" />
               </Link>
             ) : (
               <Link href={currentSlide.href} className="relative flex h-full w-full flex-col justify-between p-6 sm:p-10">
@@ -106,27 +102,25 @@ export function PromoShowcase({ banners }: { banners: PromoBannerItem[] }) {
                   alt={currentSlide.title}
                   className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                 />
-                {/* Dramatic Burnt Orange + Black Gradient Scrim */}
+                {/* Deep Obsidian + Saffron Glow Scrim */}
                 <div className="absolute inset-0 bg-gradient-to-r from-[#090909] via-[#090909]/85 to-[#090909]/25" />
-                <div className="pointer-events-none absolute -bottom-20 -left-10 h-64 w-96 rounded-full bg-[#FF6A00]/25 blur-[90px]" />
+                <div className="pointer-events-none absolute -bottom-20 -left-10 h-64 w-96 rounded-full bg-[#FF9933]/25 blur-[95px]" />
 
-                {/* Top Trust & Offer Bar */}
                 <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF6A00]/50 bg-[#FF6A00]/20 px-3.5 py-1 text-xs font-bold tracking-wider text-[#FF9D42] backdrop-blur-md">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF9933]/50 bg-[#FF9933]/20 px-3.5 py-1 text-xs font-bold tracking-wider text-[#FFC15E] backdrop-blur-md">
                     <Sparkles className="h-3.5 w-3.5" /> {currentSlide.badge}
                   </span>
                   <div className="hidden sm:flex items-center gap-2 rounded-full border border-white/15 bg-black/60 px-3 py-1 text-xs text-zinc-200 backdrop-blur-md">
-                    <Star className="h-3.5 w-3.5 fill-[#FF9D42] text-[#FF9D42]" />
+                    <Star className="h-3.5 w-3.5 fill-[#FFC15E] text-[#FFC15E]" />
                     <span>
                       <strong>{SITE_CONFIG.rating.score} ★</strong> ({SITE_CONFIG.rating.reviewCount} Google Reviews)
                     </span>
                   </div>
                 </div>
 
-                {/* Main Offer Headline + Pricing Callout */}
                 <div className="relative z-10 my-auto max-w-xl space-y-4 py-6">
                   {currentSlide.discountTag && (
-                    <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF6A00] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg">
+                    <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF9933] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-black shadow-lg">
                       <Tag className="h-3.5 w-3.5" /> {currentSlide.discountTag}
                     </div>
                   )}
@@ -135,13 +129,11 @@ export function PromoShowcase({ banners }: { banners: PromoBannerItem[] }) {
                     {currentSlide.title}
                   </h1>
 
-                  <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
-                    {currentSlide.subtitle}
-                  </p>
+                  <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">{currentSlide.subtitle}</p>
 
                   {currentSlide.offerPrice && (
                     <div className="flex flex-wrap items-baseline gap-3 pt-1">
-                      <span className="text-2xl sm:text-3xl font-extrabold text-[#FF9D42]">
+                      <span className="text-2xl sm:text-3xl font-extrabold text-[#FFC15E]">
                         {currentSlide.offerPrice}
                       </span>
                       {currentSlide.originalPrice && (
@@ -156,9 +148,8 @@ export function PromoShowcase({ banners }: { banners: PromoBannerItem[] }) {
                   )}
                 </div>
 
-                {/* Bottom CTA & Slide Dots */}
                 <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
-                  <span className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FF6A00] to-[#FF9D42] px-5 py-3 text-xs sm:text-sm font-bold text-white shadow-[0_0_25px_rgba(255,106,0,0.4)]">
+                  <span className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FF9933] to-[#FFC15E] px-5 py-3 text-xs sm:text-sm font-extrabold text-black shadow-[0_0_28px_rgba(255,153,51,0.4)]">
                     {currentSlide.ctaText} <ArrowRight className="h-4 w-4" />
                   </span>
 
@@ -170,7 +161,7 @@ export function PromoShowcase({ banners }: { banners: PromoBannerItem[] }) {
                         onClick={() => setSlideIdx(idx)}
                         aria-label={`Slide ${idx + 1}`}
                         className={`h-2 rounded-full transition-all ${
-                          slideIdx === idx ? "w-7 bg-[#FF6A00]" : "w-2 bg-white/40 hover:bg-white/70"
+                          slideIdx === idx ? "w-7 bg-[#FF9933]" : "w-2 bg-white/40 hover:bg-white/70"
                         }`}
                       />
                     ))}
@@ -179,14 +170,13 @@ export function PromoShowcase({ banners }: { banners: PromoBannerItem[] }) {
               </Link>
             )}
 
-            {/* Left / Right Carousel Arrows */}
             {heroSlides.length > 1 && (
               <>
                 <button
                   type="button"
                   onClick={() => setSlideIdx((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)}
                   aria-label="Previous offer banner"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 z-20 rounded-full bg-black/50 p-2 text-white backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#FF6A00]"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 z-20 rounded-full bg-black/50 p-2 text-white backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#FF9933] hover:text-black"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -194,7 +184,7 @@ export function PromoShowcase({ banners }: { banners: PromoBannerItem[] }) {
                   type="button"
                   onClick={() => setSlideIdx((prev) => (prev + 1) % heroSlides.length)}
                   aria-label="Next offer banner"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 z-20 rounded-full bg-black/50 p-2 text-white backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#FF6A00]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 z-20 rounded-full bg-black/50 p-2 text-white backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#FF9933] hover:text-black"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>
@@ -203,11 +193,10 @@ export function PromoShowcase({ banners }: { banners: PromoBannerItem[] }) {
           </div>
         )}
 
-        {/* Right Side Vertical Offer Banner */}
         {rightSide && (
           <Link
             href={rightSide.href}
-            className="hidden lg:flex lg:col-span-2 group relative overflow-hidden rounded-3xl border border-[#292929] bg-[#141414] flex-col justify-between"
+            className="hidden lg:flex lg:col-span-2 group relative overflow-hidden rounded-3xl border border-[#FF9933]/30 bg-[#141414] flex-col justify-between"
           >
             {rightSide.customImageOnly ? (
               <img
@@ -224,17 +213,17 @@ export function PromoShowcase({ banners }: { banners: PromoBannerItem[] }) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-[#090909]/65 to-black/30" />
                 <div className="relative z-10 p-4 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-lg">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#FF9933] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-black shadow-lg">
                     {rightSide.badge}
                   </span>
                   {rightSide.discountTag && (
-                    <span className="rounded-md bg-white/15 px-2 py-0.5 text-[10px] font-bold text-[#FF9D42] backdrop-blur-md">
+                    <span className="rounded-md bg-white/15 px-2 py-0.5 text-[10px] font-bold text-[#FFC15E] backdrop-blur-md">
                       {rightSide.discountTag}
                     </span>
                   )}
                 </div>
                 <div className="relative z-10 p-4 space-y-2">
-                  <h3 className="text-base font-bold leading-snug text-white group-hover:text-[#FF9D42] transition-colors">
+                  <h3 className="text-base font-bold leading-snug text-white group-hover:text-[#FFC15E] transition-colors">
                     {rightSide.title}
                   </h3>
                   <p className="text-[11px] text-zinc-300">{rightSide.subtitle}</p>
@@ -246,7 +235,7 @@ export function PromoShowcase({ banners }: { banners: PromoBannerItem[] }) {
                       )}
                     </div>
                   )}
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#FF9D42] pt-1">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#FFC15E] pt-1">
                     {rightSide.ctaText} <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 </div>
@@ -256,14 +245,14 @@ export function PromoShowcase({ banners }: { banners: PromoBannerItem[] }) {
         )}
       </div>
 
-      {/* S2: 2-Column Wide Offer Banners (aspect 3:1 style) */}
+      {/* S2: 2-Column Wide Offer Banners */}
       {widePair.length > 0 && (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4">
           {widePair.map((b) => (
             <Link
               key={b.id}
               href={b.href}
-              className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#292929] bg-[#141414] min-h-[170px] sm:min-h-[200px] flex items-center"
+              className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#292929] bg-[#141414] min-h-[170px] sm:min-h-[200px] flex items-center hover:border-[#FF9933]/60 transition-colors"
             >
               {b.customImageOnly ? (
                 <img
@@ -282,29 +271,29 @@ export function PromoShowcase({ banners }: { banners: PromoBannerItem[] }) {
                   <div className="relative z-10 p-6 sm:p-7 flex w-full items-center justify-between gap-4">
                     <div className="space-y-2 max-w-sm">
                       <div className="flex items-center gap-2">
-                        <span className="rounded-full bg-[#FF6A00]/20 border border-[#FF6A00]/40 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FF9D42]">
+                        <span className="rounded-full bg-[#FF9933]/20 border border-[#FF9933]/40 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FFC15E]">
                           {b.badge}
                         </span>
                         {b.discountTag && (
-                          <span className="rounded-md bg-[#FF6A00] px-2 py-0.5 text-[10px] font-extrabold text-white">
+                          <span className="rounded-md bg-[#FF9933] px-2 py-0.5 text-[10px] font-extrabold text-black">
                             {b.discountTag}
                           </span>
                         )}
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-[#FF9D42] transition-colors">
+                      <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-[#FFC15E] transition-colors">
                         {b.title}
                       </h3>
                       <p className="text-xs text-zinc-300">{b.subtitle}</p>
                       {b.offerPrice && (
                         <div className="flex items-baseline gap-2 pt-1">
-                          <span className="text-lg font-extrabold text-[#FF9D42]">{b.offerPrice}</span>
+                          <span className="text-lg font-extrabold text-[#FFC15E]">{b.offerPrice}</span>
                           {b.originalPrice && (
                             <span className="text-xs text-zinc-400 line-through">{b.originalPrice}</span>
                           )}
                         </div>
                       )}
                     </div>
-                    <span className="hidden sm:inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 border border-white/15 px-4 py-2.5 text-xs font-semibold text-white group-hover:bg-[#FF6A00] group-hover:border-[#FF6A00] transition-colors">
+                    <span className="hidden sm:inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 border border-white/15 px-4 py-2.5 text-xs font-semibold text-white group-hover:bg-[#FF9933] group-hover:text-black group-hover:border-[#FF9933] transition-colors">
                       {b.ctaText} <ArrowRight className="h-3.5 w-3.5" />
                     </span>
                   </div>
@@ -322,7 +311,7 @@ export function PromoShowcase({ banners }: { banners: PromoBannerItem[] }) {
             <Link
               key={strip.id}
               href={strip.href}
-              className="group relative flex overflow-hidden rounded-2xl border border-[#292929] bg-[#141414] min-h-[110px] items-center"
+              className="group relative flex overflow-hidden rounded-2xl border border-[#292929] bg-[#141414] min-h-[110px] items-center hover:border-[#FF9933]/60 transition-colors"
             >
               {strip.customImageOnly ? (
                 <img
@@ -337,16 +326,16 @@ export function PromoShowcase({ banners }: { banners: PromoBannerItem[] }) {
                     alt={strip.title}
                     className="absolute inset-0 h-full w-full object-cover opacity-30 transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#090909] via-[#141414]/90 to-[#FF6A00]/20" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#090909] via-[#141414]/90 to-[#FF9933]/20" />
                   <div className="relative z-10 flex w-full flex-wrap items-center justify-between gap-4 px-6 py-5 sm:px-8">
                     <div className="space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-[#FF9D42]">
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-[#FFC15E]">
                         {strip.badge}
                       </span>
                       <h3 className="text-lg sm:text-xl font-bold text-white">{strip.title}</h3>
                       <p className="text-xs text-zinc-400">{strip.subtitle}</p>
                     </div>
-                    <span className="inline-flex items-center gap-2 rounded-xl bg-[#FF6A00] px-5 py-2.5 text-xs font-bold text-white group-hover:bg-[#e55f00]">
+                    <span className="inline-flex items-center gap-2 rounded-xl bg-[#FF9933] px-5 py-2.5 text-xs font-extrabold text-black group-hover:bg-[#FFC15E]">
                       {strip.ctaText} <ArrowRight className="h-4 w-4" />
                     </span>
                   </div>
@@ -364,7 +353,7 @@ export function PromoShowcase({ banners }: { banners: PromoBannerItem[] }) {
             <Link
               key={sq.id}
               href={sq.href}
-              className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#292929] bg-[#141414] aspect-[4/4.3] flex flex-col justify-between"
+              className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#292929] bg-[#141414] aspect-[4/4.3] flex flex-col justify-between hover:border-[#FF9933]/60 transition-colors"
             >
               {sq.customImageOnly ? (
                 <img
@@ -381,18 +370,18 @@ export function PromoShowcase({ banners }: { banners: PromoBannerItem[] }) {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-[#090909]/60 to-transparent" />
                   <div className="relative z-10 p-3.5 sm:p-4">
-                    <span className="inline-block rounded-full bg-[#FF6A00] px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-white shadow">
+                    <span className="inline-block rounded-full bg-[#FF9933] px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-black shadow">
                       {sq.badge}
                     </span>
                   </div>
                   <div className="relative z-10 p-3.5 sm:p-4 space-y-1">
-                    <h3 className="text-base sm:text-lg font-bold text-white leading-tight group-hover:text-[#FF9D42]">
+                    <h3 className="text-base sm:text-lg font-bold text-white leading-tight group-hover:text-[#FFC15E]">
                       {sq.title}
                     </h3>
                     <p className="text-[11px] text-zinc-300">{sq.subtitle}</p>
                     {sq.offerPrice && (
                       <div className="pt-1 flex items-baseline gap-2">
-                        <span className="text-sm sm:text-base font-extrabold text-[#FF9D42]">
+                        <span className="text-sm sm:text-base font-extrabold text-[#FFC15E]">
                           {sq.offerPrice}
                         </span>
                         {sq.originalPrice && (

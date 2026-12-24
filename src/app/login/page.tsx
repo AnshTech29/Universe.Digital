@@ -43,7 +43,7 @@ export default function CustomerLoginPage() {
       <main className="mx-auto max-w-md px-4 py-16">
         <div className="rounded-3xl border border-[#292929] bg-[#141414] p-8 space-y-6">
           <div className="text-center">
-            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FF6A00]/15 text-[#FF6A00]">
+            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FF9933]/15 text-[#FF9933]">
               <Lock className="h-5 w-5" />
             </div>
             <h1 className="text-2xl font-bold">Customer Sign In</h1>
@@ -57,7 +57,7 @@ export default function CustomerLoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email address"
-              className="w-full rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF6A00]"
+              className="w-full rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF9933]"
             />
             <input
               required
@@ -65,12 +65,12 @@ export default function CustomerLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Password"
-              className="w-full rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF6A00]"
+              className="w-full rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF9933]"
             />
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-[#FF6A00] py-3 text-sm font-semibold text-white hover:bg-[#e55f00] disabled:opacity-50"
+              className="w-full rounded-xl bg-[#FF9933] py-3 text-sm font-semibold text-white hover:bg-[#E67E00] disabled:opacity-50"
             >
               {loading ? "Signing in..." : "Sign In"}
             </button>
@@ -78,7 +78,7 @@ export default function CustomerLoginPage() {
 
           <p className="text-center text-xs text-zinc-400">
             New to Universe.Digital?{" "}
-            <Link href="/register" className="font-semibold text-[#FF9D42] hover:underline">
+            <Link href="/register" className="font-semibold text-[#FFC15E] hover:underline">
               Create an account
             </Link>
           </p>

@@ -63,7 +63,7 @@ export async function POST(_req: NextRequest, context: { params: Promise<{ id: s
     if (campaign.channel === "EMAIL") {
       const html = `
         <div style="font-family:Inter,Arial,sans-serif;max-width:600px;margin:0 auto;background:#090909;color:#ffffff;padding:28px;border-radius:12px;border:1px solid #292929;">
-          <h2 style="color:#FF6A00;margin-top:0;">${campaign.subject || campaign.name}</h2>
+          <h2 style="color:#FF9933;margin-top:0;">${campaign.subject || campaign.name}</h2>
           <p style="color:#e4e4e7;line-height:1.6;">Hi ${r.name},</p>
           <p style="color:#e4e4e7;line-height:1.6;">${personalizedText.replace(/\n/g, "<br/>")}</p>
           ${campaign.attachmentUrl && campaign.attachmentType === "IMAGE" ? `<img src="${campaign.attachmentUrl}" alt="Campaign Banner" style="max-width:100%;border-radius:8px;margin-top:16px;" />` : ""}

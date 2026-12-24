@@ -14,7 +14,7 @@ export function FaqAccordion({ items }: { items: Array<{ q: string; a: string }>
           <div
             key={item.q}
             className={`rounded-2xl border transition-colors ${
-              isOpen ? "border-[#FF6A00]/60 bg-[#141414]" : "border-[#292929] bg-[#111111]"
+              isOpen ? "border-[#FF9933]/60 bg-[#141414]" : "border-[#292929] bg-[#111111]"
             }`}
           >
             <button
@@ -24,7 +24,7 @@ export function FaqAccordion({ items }: { items: Array<{ q: string; a: string }>
             >
               <span>{item.q}</span>
               <ChevronDown
-                className={`h-4 w-4 shrink-0 text-[#FF6A00] transition-transform ${
+                className={`h-4 w-4 shrink-0 text-[#FF9933] transition-transform ${
                   isOpen ? "rotate-180" : ""
                 }`}
               />

@@ -43,7 +43,7 @@ export default function AdminCustomersPage() {
           />
           <a
             href="/api/admin/customers?format=csv"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 text-xs font-semibold hover:border-[#FF6A00]"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 text-xs font-semibold hover:border-[#FF9933]"
           >
             <Download className="h-3.5 w-3.5" /> Export CSV
           </a>
@@ -88,7 +88,7 @@ export default function AdminCustomersPage() {
                   </span>
                 </td>
                 <td className="px-4 py-3">{c.totalOrders}</td>
-                <td className="px-4 py-3 font-semibold text-[#FF9D42]">{formatINR(c.totalSpent)}</td>
+                <td className="px-4 py-3 font-semibold text-[#FFC15E]">{formatINR(c.totalSpent)}</td>
               </tr>
             ))}
           </tbody>

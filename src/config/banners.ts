@@ -16,20 +16,19 @@ export interface PromoBannerItem {
 }
 
 export const DEFAULT_PROMO_BANNERS: PromoBannerItem[] = [
-  // Center Hero Carousel Slides
   {
     id: "hero-1",
     slot: "hero_slide",
-    badge: "MEGA TECH SALE · LIVE NOW",
+    badge: "SAFFRON TECH FEST · LIVE NOW",
     title: "ASUS ROG & TUF Gaming Festival",
-    subtitle: "Up to ₹10,000 Instant Discount + In-Store Setup & Official ADP Warranty",
+    subtitle: "Up to ₹11,000 Instant Discount + In-Store Setup & Official ADP Warranty",
     offerPrice: "Starting ₹98,990",
     originalPrice: "₹1,09,990",
     discountTag: "FLAT ₹11,000 OFF",
     ctaText: "Shop Gaming Deals",
     href: "/category/gaming",
     imageUrl: "/images/rog-strix-rgb.jpg",
-    accentColor: "#FF6A00",
+    accentColor: "#FF9933",
     enabled: true,
   },
   {
@@ -44,22 +43,22 @@ export const DEFAULT_PROMO_BANNERS: PromoBannerItem[] = [
     ctaText: "Explore Desktops",
     href: "/category/desktops",
     imageUrl: "/images/hero-rig.jpg",
-    accentColor: "#FF9D42",
+    accentColor: "#FFC15E",
     enabled: true,
   },
   {
     id: "hero-3",
     slot: "hero_slide",
-    badge: "EXECUTIVE OLED UPGRADE",
+    badge: "WORKING LAPTOP UPGRADE",
     title: "ASUS Zenbook 14 Lumina OLED",
     subtitle: "1.2kg All-Metal Ultrabook · Intel Core Ultra 7 AI · Up to 15-Hour Battery",
     offerPrice: "₹1,14,990",
     originalPrice: "₹1,24,990",
     discountTag: "SAVE ₹10,000",
-    ctaText: "Shop Business",
+    ctaText: "Shop Working Laptops",
     href: "/category/business",
     imageUrl: "/images/zenbook-pro-blue.jpg",
-    accentColor: "#2563EB",
+    accentColor: "#D97706",
     enabled: true,
   },
   {
@@ -71,18 +70,16 @@ export const DEFAULT_PROMO_BANNERS: PromoBannerItem[] = [
     offerPrice: "₹49,990",
     originalPrice: "₹54,990",
     discountTag: "9% OFF",
-    ctaText: "Shop Student Picks",
+    ctaText: "Shop Everyday Picks",
     href: "/category/student",
     imageUrl: "/images/vivobook-light.jpg",
-    accentColor: "#0D9488",
+    accentColor: "#FF9933",
     enabled: true,
   },
-
-  // Left & Right Side Hero Banners (Computech style)
   {
     id: "side-left",
     slot: "hero_left",
-    badge: "HOT DEAL",
+    badge: "RGB GAMING",
     title: "ROG Strix G16 RTX 4070",
     subtitle: "240Hz QHD+ Nebula Display",
     offerPrice: "₹1,54,990",
@@ -106,11 +103,9 @@ export const DEFAULT_PROMO_BANNERS: PromoBannerItem[] = [
     ctaText: "Buy GPU",
     href: "/products/asus-dual-geforce-rtx-4070-oc-12gb",
     imageUrl: "/images/rtx-components.jpg",
-    accentColor: "#FF6A00",
+    accentColor: "#FF9933",
     enabled: true,
   },
-
-  // 2-Column Wide Offer Banners
   {
     id: "wide-1",
     slot: "wide_pair",
@@ -138,11 +133,9 @@ export const DEFAULT_PROMO_BANNERS: PromoBannerItem[] = [
     ctaText: "Shop TUF Gaming",
     href: "/products/asus-tuf-gaming-a15-rtx-4060",
     imageUrl: "/images/tuf-gaming.jpg",
-    accentColor: "#FF6A00",
+    accentColor: "#FF9933",
     enabled: true,
   },
-
-  // Full-Width Strip Banners
   {
     id: "strip-1",
     slot: "full_strip",
@@ -152,7 +145,7 @@ export const DEFAULT_PROMO_BANNERS: PromoBannerItem[] = [
     ctaText: "Get Instant Valuation",
     href: "/sell-your-device",
     imageUrl: "/images/vivobook-light.jpg",
-    accentColor: "#FF6A00",
+    accentColor: "#FF9933",
     enabled: true,
   },
   {
@@ -164,11 +157,9 @@ export const DEFAULT_PROMO_BANNERS: PromoBannerItem[] = [
     ctaText: "Request Custom Quote",
     href: "/request-quote",
     imageUrl: "/images/hero-rig.jpg",
-    accentColor: "#FF9D42",
+    accentColor: "#FFC15E",
     enabled: true,
   },
-
-  // 4-Column Square Sales Cards
   {
     id: "sq-1",
     slot: "square_quad",
@@ -194,7 +185,7 @@ export const DEFAULT_PROMO_BANNERS: PromoBannerItem[] = [
     ctaText: "View Offer",
     href: "/products/asus-zenbook-14-oled-ultra-7",
     imageUrl: "/images/zenbook-pro-blue.jpg",
-    accentColor: "#2563EB",
+    accentColor: "#D97706",
     enabled: true,
   },
   {
@@ -208,7 +199,7 @@ export const DEFAULT_PROMO_BANNERS: PromoBannerItem[] = [
     ctaText: "View Offer",
     href: "/products/asus-vivobook-15-core-i5-13th",
     imageUrl: "/images/vivobook-light.jpg",
-    accentColor: "#0D9488",
+    accentColor: "#F59E0B",
     enabled: true,
   },
   {
@@ -222,7 +213,7 @@ export const DEFAULT_PROMO_BANNERS: PromoBannerItem[] = [
     ctaText: "View Offer",
     href: "/products/asus-dual-geforce-rtx-4070-oc-12gb",
     imageUrl: "/images/rtx-components.jpg",
-    accentColor: "#FF6A00",
+    accentColor: "#FF9933",
     enabled: true,
   },
 ];

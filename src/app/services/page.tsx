@@ -34,7 +34,7 @@ export default function ServicesPage() {
       <Navbar />
       <main className="mx-auto max-w-6xl px-4 py-14 space-y-12">
         <div className="max-w-2xl">
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#FF6A00]">
+          <span className="text-xs font-semibold uppercase tracking-widest text-[#FF9933]">
             Repairs · Upgrades · Consultation
           </span>
           <h1 className="mt-2 text-4xl font-bold">Services & Technical Support</h1>
@@ -48,7 +48,7 @@ export default function ServicesPage() {
             const Icon = s.icon;
             return (
               <div key={s.title} className="rounded-2xl border border-[#292929] bg-[#141414] p-6 space-y-3">
-                <div className="inline-flex rounded-xl bg-[#FF6A00]/15 p-3 text-[#FF6A00]">
+                <div className="inline-flex rounded-xl bg-[#FF9933]/15 p-3 text-[#FF9933]">
                   <Icon className="h-5 w-5" />
                 </div>
                 <h2 className="text-xl font-bold">{s.title}</h2>
@@ -58,7 +58,7 @@ export default function ServicesPage() {
           })}
         </div>
 
-        <div className="orange-glow-card rounded-3xl border border-[#FF6A00]/30 p-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="orange-glow-card rounded-3xl border border-[#FF9933]/30 p-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold">Need a Repair or Upgrade Estimate?</h2>
             <p className="mt-1 text-sm text-zinc-300">{SITE_CONFIG.hours.summary}</p>
@@ -68,7 +68,7 @@ export default function ServicesPage() {
               href={SITE_CONFIG.contact.whatsappHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#FF6A00] px-5 py-3 text-sm font-semibold text-white"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#FF9933] px-5 py-3 text-sm font-semibold text-white"
             >
               <MessageCircle className="h-4 w-4" /> WhatsApp Service Desk
             </a>

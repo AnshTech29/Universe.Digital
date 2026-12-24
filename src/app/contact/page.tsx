@@ -10,7 +10,7 @@ export default function ContactPage() {
       <Navbar />
       <main className="mx-auto max-w-5xl px-4 py-14 space-y-10">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#FF6A00]">Get In Touch</span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-[#FF9933]">Get In Touch</span>
           <h1 className="mt-2 text-4xl font-bold">Contact {SITE_CONFIG.legalStoreName}</h1>
         </div>
 
@@ -18,24 +18,24 @@ export default function ContactPage() {
           <div className="rounded-2xl border border-[#292929] bg-[#141414] p-6 space-y-4 text-sm">
             <h2 className="text-lg font-bold">Showroom & Direct Contacts</h2>
             <p className="flex items-start gap-3 text-zinc-300">
-              <MapPin className="h-5 w-5 shrink-0 text-[#FF6A00]" />
+              <MapPin className="h-5 w-5 shrink-0 text-[#FF9933]" />
               <span>
                 {SITE_CONFIG.address.line1}, {SITE_CONFIG.address.landmark}, {SITE_CONFIG.address.city},{" "}
                 {SITE_CONFIG.address.state} {SITE_CONFIG.address.pincode}
               </span>
             </p>
             <p className="flex items-center gap-3">
-              <Phone className="h-5 w-5 shrink-0 text-[#FF6A00]" />
-              <a href={SITE_CONFIG.contact.phoneHref} className="font-semibold hover:text-[#FF9D42]">
+              <Phone className="h-5 w-5 shrink-0 text-[#FF9933]" />
+              <a href={SITE_CONFIG.contact.phoneHref} className="font-semibold hover:text-[#FFC15E]">
                 {SITE_CONFIG.contact.phoneDisplay}
               </a>
             </p>
             <p className="flex items-center gap-3 text-zinc-300">
-              <Clock className="h-5 w-5 shrink-0 text-[#FF6A00]" />
+              <Clock className="h-5 w-5 shrink-0 text-[#FF9933]" />
               <span>{SITE_CONFIG.hours.summary}</span>
             </p>
             <p className="flex items-center gap-3 text-zinc-400">
-              <Mail className="h-5 w-5 shrink-0 text-[#FF6A00]" />
+              <Mail className="h-5 w-5 shrink-0 text-[#FF9933]" />
               <span>
                 {SITE_CONFIG.contact.email}{" "}
                 <em className="text-xs text-amber-400">({SITE_CONFIG.contact.emailPlaceholderNotice})</em>
@@ -43,7 +43,7 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="orange-glow-card rounded-2xl border border-[#FF6A00]/30 p-6 flex flex-col justify-between space-y-4">
+          <div className="orange-glow-card rounded-2xl border border-[#FF9933]/30 p-6 flex flex-col justify-between space-y-4">
             <div>
               <h2 className="text-lg font-bold">Instant WhatsApp & Directions</h2>
               <p className="mt-2 text-sm text-zinc-300">
@@ -55,7 +55,7 @@ export default function ContactPage() {
                 href={SITE_CONFIG.contact.whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#FF6A00] px-5 py-3 text-sm font-semibold text-white"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#FF9933] px-5 py-3 text-sm font-semibold text-white"
               >
                 <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
               </a>

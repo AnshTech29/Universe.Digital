@@ -89,7 +89,7 @@ export default function AdminOrdersPage() {
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="text-base font-bold text-[#FF9D42]">{formatINR(o.totalAmount)}</span>
+                  <span className="text-base font-bold text-[#FFC15E]">{formatINR(o.totalAmount)}</span>
                   <span className="ml-2 text-xs text-zinc-400">({o.paymentMethod})</span>
                 </div>
               </div>

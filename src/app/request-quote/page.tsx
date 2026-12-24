@@ -40,7 +40,7 @@ export default function RequestQuotePage() {
       <Navbar />
       <main className="mx-auto max-w-2xl px-4 py-12">
         <div className="mb-8 text-center">
-          <FileText className="mx-auto h-10 w-10 text-[#FF6A00]" />
+          <FileText className="mx-auto h-10 w-10 text-[#FF9933]" />
           <h1 className="mt-3 text-3xl font-bold">Request a Custom / Bulk Quote</h1>
           <p className="mt-1 text-sm text-zinc-400">
             Custom PC builds, studio workstations, or business laptop orders with GST billing.
@@ -52,7 +52,7 @@ export default function RequestQuotePage() {
             <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-400" />
             <h2 className="text-xl font-bold">Quote Request Logged</h2>
             <p className="text-sm text-zinc-300">
-              Reference: <strong className="text-[#FF9D42]">{submittedRef}</strong>
+              Reference: <strong className="text-[#FFC15E]">{submittedRef}</strong>
             </p>
           </div>
         ) : (
@@ -63,7 +63,7 @@ export default function RequestQuotePage() {
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder="Your Name"
-                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF6A00]"
+                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF9933]"
               />
               <input
                 required
@@ -71,27 +71,27 @@ export default function RequestQuotePage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Email"
-                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF6A00]"
+                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF9933]"
               />
               <input
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Phone / WhatsApp"
-                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF6A00]"
+                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF9933]"
               />
               <input
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
                 placeholder="Company / Studio (Optional)"
-                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF6A00]"
+                className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF9933]"
               />
             </div>
             <input
               value={budget}
               onChange={(e) => setBudget(e.target.value)}
               placeholder="Estimated Budget (e.g. ₹1,50,000)"
-              className="w-full rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF6A00]"
+              className="w-full rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF9933]"
             />
             <textarea
               required
@@ -99,12 +99,12 @@ export default function RequestQuotePage() {
               value={requirements}
               onChange={(e) => setRequirements(e.target.value)}
               placeholder="Tell us your software workload (Premiere, Blender, AutoCAD, Gaming, Office) and required specs..."
-              className="w-full rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF6A00]"
+              className="w-full rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF9933]"
             />
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-[#FF6A00] py-3.5 text-sm font-semibold text-white hover:bg-[#e55f00]"
+              className="w-full rounded-xl bg-[#FF9933] py-3.5 text-sm font-semibold text-white hover:bg-[#E67E00]"
             >
               {loading ? "Submitting..." : "Submit Quote Request"}
             </button>

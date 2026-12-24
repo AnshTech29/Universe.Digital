@@ -50,7 +50,7 @@ export function AdminShell({
     <div className="flex h-full flex-col justify-between p-4">
       <div>
         <div className="mb-6 flex items-center gap-2.5 px-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FF6A00] font-bold text-white">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FF9933] font-bold text-white">
             U
           </div>
           <div>
@@ -70,7 +70,7 @@ export function AdminShell({
                 onClick={() => setMobileOpen(false)}
                 className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
                   active
-                    ? "bg-[#FF6A00] text-white"
+                    ? "bg-[#FF9933] text-white"
                     : "text-zinc-400 hover:bg-zinc-900 hover:text-white"
                 }`}
               >
@@ -125,7 +125,7 @@ export function AdminShell({
               Signed in as <strong className="text-white">{adminName}</strong>
             </span>
           </div>
-          <Link href="/catalog" className="text-xs text-[#FF9D42] hover:underline">
+          <Link href="/catalog" className="text-xs text-[#FFC15E] hover:underline">
             Live Storefront →
           </Link>
         </header>

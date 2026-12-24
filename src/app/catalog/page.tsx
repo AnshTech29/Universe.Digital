@@ -92,9 +92,9 @@ function CatalogContent() {
     <div className="space-y-5 text-sm">
       <div className="flex items-center justify-between">
         <h2 className="font-bold text-white flex items-center gap-2">
-          <Filter className="h-4 w-4 text-[#FF6A00]" /> Filters
+          <Filter className="h-4 w-4 text-[#FF9933]" /> Filters
         </h2>
-        <button type="button" onClick={clearAll} className="text-xs text-[#FF9D42] hover:underline">
+        <button type="button" onClick={clearAll} className="text-xs text-[#FFC15E] hover:underline">
           Reset all
         </button>
       </div>
@@ -223,7 +223,7 @@ function CatalogContent() {
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search model, CPU, GPU..."
-                className="w-full rounded-xl border border-[#292929] bg-[#141414] py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-[#FF6A00]"
+                className="w-full rounded-xl border border-[#292929] bg-[#141414] py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-[#FF9933]"
               />
             </div>
 
@@ -244,7 +244,7 @@ function CatalogContent() {
               onClick={() => setMobileFilters(true)}
               className="lg:hidden inline-flex items-center gap-2 rounded-xl border border-[#292929] bg-[#141414] px-3.5 py-2 text-sm font-medium"
             >
-              <SlidersHorizontal className="h-4 w-4 text-[#FF6A00]" /> Filters
+              <SlidersHorizontal className="h-4 w-4 text-[#FF9933]" /> Filters
             </button>
           </div>
         </div>
@@ -270,7 +270,7 @@ function CatalogContent() {
                 <button
                   type="button"
                   onClick={clearAll}
-                  className="mt-4 rounded-xl bg-[#FF6A00] px-5 py-2 text-sm font-semibold text-white"
+                  className="mt-4 rounded-xl bg-[#FF9933] px-5 py-2 text-sm font-semibold text-white"
                 >
                   Clear Filters
                 </button>

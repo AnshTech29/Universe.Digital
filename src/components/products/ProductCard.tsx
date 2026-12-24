@@ -88,7 +88,9 @@ export function ProductCard({
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {hasDiscount && (
             <span
-              className="rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white"
+              className={`rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
+                theme.isDark ? "text-black" : "text-white"
+              }`}
               style={{ backgroundColor: theme.accent }}
             >
               {discountPct}% OFF
@@ -115,7 +117,7 @@ export function ProductCard({
           type="button"
           onClick={handleWishlist}
           aria-label="Save to wishlist"
-          className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-md transition-colors hover:bg-[#FF6A00]"
+          className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-md transition-colors hover:bg-[#FF9933] hover:text-black"
         >
           <Heart className="h-4 w-4" />
         </button>

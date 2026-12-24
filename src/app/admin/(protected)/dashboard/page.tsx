@@ -62,7 +62,7 @@ export default function AdminDashboardPage() {
 
   const cards = [
     { label: "Total Revenue", value: formatINR(s.revenue), icon: IndianRupee, color: "text-emerald-400" },
-    { label: "Total Orders", value: `${s.totalOrders} (${s.pendingOrders} pending)`, icon: ShoppingBag, color: "text-[#FF9D42]" },
+    { label: "Total Orders", value: `${s.totalOrders} (${s.pendingOrders} pending)`, icon: ShoppingBag, color: "text-[#FFC15E]" },
     { label: "Total Products", value: `${s.totalProducts} (${s.availableProducts} in stock)`, icon: Package, color: "text-sky-400" },
     { label: "Stock Alerts", value: `${s.lowStockProducts} low · ${s.outOfStockProducts} out`, icon: AlertTriangle, color: "text-amber-400" },
     { label: "Customers", value: String(s.totalCustomers), icon: Users, color: "text-violet-400" },
@@ -79,7 +79,7 @@ export default function AdminDashboardPage() {
         <div className="flex gap-2">
           <Link
             href="/admin/products"
-            className="rounded-xl bg-[#FF6A00] px-4 py-2 text-xs font-semibold text-white"
+            className="rounded-xl bg-[#FF9933] px-4 py-2 text-xs font-semibold text-white"
           >
             + Add Product
           </Link>
@@ -114,7 +114,7 @@ export default function AdminDashboardPage() {
         <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-5">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-bold">Recent Orders</h2>
-            <Link href="/admin/orders" className="text-xs text-[#FF9D42] hover:underline">
+            <Link href="/admin/orders" className="text-xs text-[#FFC15E] hover:underline">
               View All →
             </Link>
           </div>
@@ -129,7 +129,7 @@ export default function AdminDashboardPage() {
                     <div className="text-zinc-400">{o.customerName}</div>
                   </div>
                   <div className="text-right">
-                    <div className="font-bold text-[#FF9D42]">{formatINR(o.totalAmount)}</div>
+                    <div className="font-bold text-[#FFC15E]">{formatINR(o.totalAmount)}</div>
                     <div className="text-zinc-400">{o.fulfillmentStatus}</div>
                   </div>
                 </div>
@@ -142,7 +142,7 @@ export default function AdminDashboardPage() {
         <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-5">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-bold">Recent Inventory Movements</h2>
-            <Link href="/admin/inventory" className="text-xs text-[#FF9D42] hover:underline">
+            <Link href="/admin/inventory" className="text-xs text-[#FFC15E] hover:underline">
               Manage Stock →
             </Link>
           </div>
@@ -169,9 +169,9 @@ export default function AdminDashboardPage() {
       <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-5">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="flex items-center gap-2 font-bold">
-            <Megaphone className="h-4 w-4 text-[#FF6A00]" /> Recent Broadcast Campaigns
+            <Megaphone className="h-4 w-4 text-[#FF9933]" /> Recent Broadcast Campaigns
           </h2>
-          <Link href="/admin/broadcasts" className="text-xs text-[#FF9D42] hover:underline">
+          <Link href="/admin/broadcasts" className="text-xs text-[#FFC15E] hover:underline">
             Broadcast Center →
           </Link>
         </div>

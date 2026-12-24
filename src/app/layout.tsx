@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <body className="min-h-screen antialiased selection:bg-[#FF6A00]/30 selection:text-white">
+      <body className="min-h-screen antialiased selection:bg-[#FF9933]/30 selection:text-white">
         <StoreProvider>{children}</StoreProvider>
       </body>
     </html>

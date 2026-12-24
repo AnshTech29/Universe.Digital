@@ -22,14 +22,14 @@ export default function CartPage() {
           <div className="mt-8 h-48 animate-pulse rounded-2xl bg-[#141414]" />
         ) : cartItems.length === 0 ? (
           <div className="mt-8 rounded-3xl border border-[#292929] bg-[#141414] p-12 text-center">
-            <ShoppingBag className="mx-auto h-10 w-10 text-[#FF6A00]" />
+            <ShoppingBag className="mx-auto h-10 w-10 text-[#FF9933]" />
             <h2 className="mt-4 text-xl font-bold">Your cart is empty</h2>
             <p className="mt-1 text-sm text-zinc-400">
               Explore our ASUS ROG, Zenbook OLED, Vivobook, and custom workstation lineup.
             </p>
             <Link
               href="/catalog"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#FF6A00] px-6 py-3 text-sm font-semibold text-white"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#FF9933] px-6 py-3 text-sm font-semibold text-white"
             >
               Browse Catalog <ArrowRight className="h-4 w-4" />
             </Link>
@@ -52,14 +52,14 @@ export default function CartPage() {
                     <div className="flex-1 min-w-0">
                       <Link
                         href={`/products/${item.product.slug}`}
-                        className="font-bold text-white hover:text-[#FF9D42]"
+                        className="font-bold text-white hover:text-[#FFC15E]"
                       >
                         {item.product.name}
                       </Link>
                       <p className="mt-0.5 text-xs text-zinc-400">
                         {item.product.brand.name} · SKU: {item.product.sku}
                       </p>
-                      <p className="mt-1 text-sm font-semibold text-[#FF9D42]">{formatINR(price)}</p>
+                      <p className="mt-1 text-sm font-semibold text-[#FFC15E]">{formatINR(price)}</p>
                     </div>
 
                     <div className="flex items-center gap-3">
@@ -67,7 +67,7 @@ export default function CartPage() {
                         <button
                           type="button"
                           onClick={() => updateCartQty(item.id, item.quantity - 1)}
-                          className="p-2 hover:text-[#FF6A00]"
+                          className="p-2 hover:text-[#FF9933]"
                         >
                           <Minus className="h-3.5 w-3.5" />
                         </button>
@@ -75,7 +75,7 @@ export default function CartPage() {
                         <button
                           type="button"
                           onClick={() => updateCartQty(item.id, item.quantity + 1)}
-                          className="p-2 hover:text-[#FF6A00]"
+                          className="p-2 hover:text-[#FF9933]"
                         >
                           <Plus className="h-3.5 w-3.5" />
                         </button>
@@ -108,11 +108,11 @@ export default function CartPage() {
                 </div>
                 <div className="border-t border-[#292929] pt-4 flex justify-between text-lg font-bold">
                   <span>Total</span>
-                  <span className="text-[#FF9D42]">{formatINR(cartSubtotal)}</span>
+                  <span className="text-[#FFC15E]">{formatINR(cartSubtotal)}</span>
                 </div>
                 <Link
                   href="/checkout"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6A00] py-3.5 text-sm font-semibold text-white hover:bg-[#e55f00]"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF9933] py-3.5 text-sm font-semibold text-white hover:bg-[#E67E00]"
                 >
                   Proceed to Checkout <ArrowRight className="h-4 w-4" />
                 </Link>

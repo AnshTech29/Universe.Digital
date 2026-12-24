@@ -25,7 +25,7 @@ import { FaqAccordion } from "@/components/home/FaqAccordion";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [categories, brands, featuredProducts, gamingProducts, professionalProducts, bestSellers, bannerSetting] =
+  const [categories, brands, featuredProducts, gamingProducts, workingProducts, bestSellers, bannerSetting] =
     await Promise.all([
       prisma.category.findMany({ orderBy: { displayOrder: "asc" } }),
       prisma.brand.findMany({ orderBy: { name: "asc" } }),
@@ -70,16 +70,16 @@ export default async function HomePage() {
       <main>
         <PromoShowcase banners={promoBanners} />
 
-        {/* Shop by Category */}
-        <section className="mx-auto max-w-7xl px-4 py-16">
+        {/* Shop by Category (Saffron & Deep Obsidian) */}
+        <section className="mx-auto max-w-7xl px-4 py-14">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#FF6A00]">
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#FF9933]">
                 Explore By Workload
               </span>
               <h2 className="mt-1 text-3xl font-bold tracking-tight">Shop by Category</h2>
             </div>
-            <Link href="/catalog" className="text-sm font-semibold text-[#FF9D42] hover:underline">
+            <Link href="/catalog" className="text-sm font-semibold text-[#FFC15E] hover:underline">
               View All Categories →
             </Link>
           </div>
@@ -89,7 +89,7 @@ export default async function HomePage() {
               <Link
                 key={cat.id}
                 href={`/category/${cat.slug}`}
-                className="group relative overflow-hidden rounded-2xl border border-[#292929] bg-[#141414] p-5 transition-all hover:-translate-y-1 hover:border-[#FF6A00]/50"
+                className="group relative overflow-hidden rounded-2xl border border-[#292929] bg-[#141414] p-5 transition-all hover:-translate-y-1 hover:border-[#FF9933]/60"
               >
                 <div className="flex items-center gap-4">
                   <img
@@ -98,12 +98,12 @@ export default async function HomePage() {
                     className="h-20 w-24 rounded-xl object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-lg font-bold text-white group-hover:text-[#FF9D42] transition-colors">
+                    <h3 className="text-lg font-bold text-white group-hover:text-[#FFC15E] transition-colors">
                       {cat.name}
                     </h3>
                     <p className="mt-1 line-clamp-2 text-xs text-zinc-400">{cat.description}</p>
-                    <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#FF6A00]">
-                      Enter {cat.themeKey} experience <ArrowRight className="h-3 w-3" />
+                    <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#FF9933]">
+                      Enter {cat.themeKey} theme <ArrowRight className="h-3 w-3" />
                     </span>
                   </div>
                 </div>
@@ -116,12 +116,12 @@ export default async function HomePage() {
         <section className="mx-auto max-w-7xl px-4 py-12">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#FF6A00]">
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#FF9933]">
                 Live Floor Stock
               </span>
               <h2 className="mt-1 text-3xl font-bold tracking-tight">Featured Machines</h2>
             </div>
-            <Link href="/catalog" className="text-sm font-semibold text-[#FF9D42] hover:underline">
+            <Link href="/catalog" className="text-sm font-semibold text-[#FFC15E] hover:underline">
               Browse Full Catalog →
             </Link>
           </div>
@@ -132,81 +132,91 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* Gaming Collection Spotlight */}
-        <section className="my-8 border-y border-purple-500/20 bg-gradient-to-br from-[#07070F] via-[#0E0E1F] to-[#07070F] py-16">
+        {/* GAMING COLLECTION — Dedicated RGB Spectrum Section */}
+        <section className="my-10 relative bg-[#05050C] overflow-hidden">
+          <div className="rgb-border-bar h-1 w-full" />
+          <div className="rgb-glow-card py-16">
+            <div className="mx-auto max-w-7xl px-4">
+              <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <div className="inline-flex items-center gap-2 rounded-full border border-purple-500/40 bg-purple-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#00F5FF]">
+                    <span className="h-2 w-2 rounded-full bg-[#FF007F] animate-pulse" />
+                    RGB Spectrum · ROG Strix & TUF Gaming
+                  </div>
+                  <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
+                    Gaming Arena Collection
+                  </h2>
+                  <p className="mt-1 text-sm text-slate-300">
+                    240Hz Nebula displays, GeForce RTX 40-Series GPUs, and liquid-metal thermal performance.
+                  </p>
+                </div>
+                <Link
+                  href="/category/gaming"
+                  className="rounded-xl bg-gradient-to-r from-[#FF007F] via-[#A855F7] to-[#2563EB] px-5 py-2.5 text-xs font-bold text-white shadow-[0_0_25px_rgba(168,85,247,0.4)] hover:opacity-95"
+                >
+                  Enter RGB Gaming Zone →
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+                {gamingProducts.map((p) => (
+                  <ProductCard key={p.id} product={p} themeKey="gaming" />
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="rgb-border-bar h-1 w-full" />
+        </section>
+
+        {/* WORKING & NORMAL LAPTOPS — Light Warm Cream & Honey Amber Section */}
+        <section className="my-10 bg-[#FAF5EE] text-[#1F1A17] border-y border-[#E6DAC8] py-16">
           <div className="mx-auto max-w-7xl px-4">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-widest text-[#00F5FF]">
-                  ROG Strix · TUF Gaming
+                <span className="inline-block rounded-full bg-[#FEF3C7] border border-[#FDE68A] px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#B45309]">
+                  Everyday Work · Office · Study
                 </span>
-                <h2 className="mt-1 text-3xl font-bold tracking-tight text-white">
-                  Gaming Arena Collection
+                <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#1F1A17]">
+                  Working, Business & Everyday Laptops
                 </h2>
-                <p className="mt-1 text-sm text-slate-400">
-                  High-refresh displays, RTX 40-series GPUs, and liquid-metal thermal engineering.
+                <p className="mt-1 text-sm text-[#6B5E53]">
+                  Light, whisper-quiet Zenbook OLED & Vivobook machines built for office teams, students, and daily work.
                 </p>
               </div>
-              <Link
-                href="/category/gaming"
-                className="rounded-xl bg-gradient-to-r from-[#A855F7] to-[#2563EB] px-4 py-2.5 text-xs font-semibold text-white"
-              >
-                Explore Gaming Theme →
-              </Link>
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  href="/category/business"
+                  className="rounded-xl bg-[#D97706] px-4 py-2 text-xs font-semibold text-white hover:bg-[#B45309]"
+                >
+                  Working & Business
+                </Link>
+                <Link
+                  href="/category/student"
+                  className="rounded-xl border border-[#E6DAC8] bg-white px-4 py-2 text-xs font-semibold text-[#1F1A17] hover:border-[#D97706]"
+                >
+                  Student Laptops
+                </Link>
+                <Link
+                  href="/category/creator"
+                  className="rounded-xl border border-[#E6DAC8] bg-white px-4 py-2 text-xs font-semibold text-[#1F1A17] hover:border-[#D97706]"
+                >
+                  Creator Studio
+                </Link>
+              </div>
             </div>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {gamingProducts.map((p) => (
-                <ProductCard key={p.id} product={p} themeKey="gaming" />
+              {workingProducts.map((p) => (
+                <ProductCard key={p.id} product={p} themeKey="business" />
               ))}
             </div>
           </div>
         </section>
 
-        {/* Professional, Creator & Student Collection */}
-        <section className="mx-auto max-w-7xl px-4 py-14">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#FF6A00]">
-                Zenbook · ProArt · Vivobook
-              </span>
-              <h2 className="mt-1 text-3xl font-bold tracking-tight">
-                Business, Creator & Student Series
-              </h2>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Link
-                href="/category/business"
-                className="rounded-xl border border-[#292929] px-3.5 py-2 text-xs font-semibold hover:border-[#FF6A00]"
-              >
-                Business
-              </Link>
-              <Link
-                href="/category/creator"
-                className="rounded-xl border border-[#292929] px-3.5 py-2 text-xs font-semibold hover:border-[#FF6A00]"
-              >
-                Creator
-              </Link>
-              <Link
-                href="/category/student"
-                className="rounded-xl border border-[#292929] px-3.5 py-2 text-xs font-semibold hover:border-[#FF6A00]"
-              >
-                Student
-              </Link>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {professionalProducts.map((p) => (
-              <ProductCard key={p.id} product={p} themeKey="default" />
-            ))}
-          </div>
-        </section>
-
         {/* Shop by Brand */}
-        <section className="border-y border-[#292929] bg-[#0D0D0D] py-12">
+        <section className="border-b border-[#292929] bg-[#0D0D0D] py-12">
           <div className="mx-auto max-w-7xl px-4">
             <div className="mb-6 flex items-center justify-between">
               <h2 className="text-xl font-bold">Shop by Brand</h2>
-              <Link href="/brands" className="text-xs font-semibold text-[#FF9D42] hover:underline">
+              <Link href="/brands" className="text-xs font-semibold text-[#FFC15E] hover:underline">
                 All Brands →
               </Link>
             </div>
@@ -215,7 +225,7 @@ export default async function HomePage() {
                 <Link
                   key={b.id}
                   href={`/catalog?brand=${b.slug}`}
-                  className="flex flex-col items-center justify-center rounded-2xl border border-[#292929] bg-[#141414] px-4 py-5 text-center transition-colors hover:border-[#FF6A00]/60"
+                  className="flex flex-col items-center justify-center rounded-2xl border border-[#292929] bg-[#141414] px-4 py-5 text-center transition-colors hover:border-[#FF9933]/60"
                 >
                   <span className="text-sm font-bold text-white">{b.name}</span>
                   <span className="mt-1 text-[11px] text-zinc-500">View Lineup</span>
@@ -229,12 +239,12 @@ export default async function HomePage() {
         <section className="mx-auto max-w-7xl px-4 py-14">
           <div className="mb-8 flex items-end justify-between">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#FF6A00]">
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#FF9933]">
                 Customer Favorites
               </span>
               <h2 className="mt-1 text-3xl font-bold tracking-tight">Best-Selling Hardware</h2>
             </div>
-            <Link href="/catalog?sort=bestseller" className="text-sm font-semibold text-[#FF9D42] hover:underline">
+            <Link href="/catalog?sort=bestseller" className="text-sm font-semibold text-[#FFC15E] hover:underline">
               See All →
             </Link>
           </div>
@@ -248,29 +258,29 @@ export default async function HomePage() {
         {/* Dual Promotional Banner: Sell Device & Custom Workstation Quote */}
         <section className="mx-auto max-w-7xl px-4 py-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="orange-glow-card rounded-3xl border border-[#292929] p-8">
-              <RefreshCw className="h-8 w-8 text-[#FF6A00]" />
+            <div className="saffron-glow-card rounded-3xl border border-[#292929] p-8">
+              <RefreshCw className="h-8 w-8 text-[#FF9933]" />
               <h3 className="mt-4 text-2xl font-bold">Sell or Upgrade Your Laptop</h3>
               <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
                 Get a transparent buyback valuation for your existing laptop. Upload photos and specs online—our Bhayandar West team responds with a direct offer.
               </p>
               <Link
                 href="/sell-your-device"
-                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#FF6A00] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#e55f00]"
+                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#FF9933] px-5 py-2.5 text-sm font-bold text-black hover:bg-[#FFC15E]"
               >
                 Get Instant Quote <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
 
             <div className="rounded-3xl border border-[#292929] bg-[#141414] p-8">
-              <Cpu className="h-8 w-8 text-[#FF9D42]" />
+              <Cpu className="h-8 w-8 text-[#FFC15E]" />
               <h3 className="mt-4 text-2xl font-bold">Custom PC & Enterprise Quotes</h3>
               <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
                 Need a custom RTX workstation, 3D rendering rig, or bulk laptops for your office or studio? Request a tailored GST invoice quote.
               </p>
               <Link
                 href="/request-quote"
-                className="mt-6 inline-flex items-center gap-2 rounded-xl border border-[#292929] bg-[#090909] px-5 py-2.5 text-sm font-semibold text-white hover:border-[#FF6A00]"
+                className="mt-6 inline-flex items-center gap-2 rounded-xl border border-[#292929] bg-[#090909] px-5 py-2.5 text-sm font-semibold text-white hover:border-[#FF9933]"
               >
                 Request Custom Quote <ArrowRight className="h-4 w-4" />
               </Link>
@@ -281,7 +291,7 @@ export default async function HomePage() {
         {/* Why Choose Us & Services */}
         <section className="mx-auto max-w-7xl px-4 py-16">
           <div className="mb-10 text-center max-w-2xl mx-auto">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#FF6A00]">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#FF9933]">
               Why Universe.Digital
             </span>
             <h2 className="mt-2 text-3xl font-bold">Honest Guidance. Genuine Hardware.</h2>
@@ -315,11 +325,8 @@ export default async function HomePage() {
             ].map((item) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={item.title}
-                  className="rounded-2xl border border-[#292929] bg-[#141414] p-6"
-                >
-                  <div className="inline-flex rounded-xl bg-[#FF6A00]/15 p-3 text-[#FF6A00]">
+                <div key={item.title} className="rounded-2xl border border-[#292929] bg-[#141414] p-6">
+                  <div className="inline-flex rounded-xl bg-[#FF9933]/15 p-3 text-[#FF9933]">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="mt-4 text-base font-bold">{item.title}</h3>
@@ -335,7 +342,7 @@ export default async function HomePage() {
           <div className="mx-auto max-w-7xl px-4">
             <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-widest text-[#FF6A00]">
+                <span className="text-xs font-semibold uppercase tracking-widest text-[#FF9933]">
                   4.9 ★ From 113 Customers
                 </span>
                 <h2 className="mt-1 text-3xl font-bold">Trusted Across Mira-Bhayandar</h2>
@@ -350,7 +357,7 @@ export default async function HomePage() {
                   className="flex flex-col justify-between rounded-2xl border border-[#292929] bg-[#141414] p-6"
                 >
                   <div>
-                    <div className="flex items-center gap-1 text-[#FF9D42]">
+                    <div className="flex items-center gap-1 text-[#FFC15E]">
                       {[...Array(5)].map((_, i) => (
                         <Star key={i} className="h-3.5 w-3.5 fill-current" />
                       ))}
@@ -370,7 +377,7 @@ export default async function HomePage() {
         {/* FAQs */}
         <section className="mx-auto max-w-4xl px-4 py-16">
           <div className="mb-8 text-center">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#FF6A00]">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#FF9933]">
               Good Questions
             </span>
             <h2 className="mt-1 text-3xl font-bold">Questions? We’ve Got Answers.</h2>
@@ -380,10 +387,10 @@ export default async function HomePage() {
 
         {/* Showroom CTA */}
         <section className="mx-auto max-w-7xl px-4 pb-20">
-          <div className="orange-glow-card rounded-3xl border border-[#FF6A00]/30 p-8 sm:p-12">
+          <div className="saffron-glow-card rounded-3xl border border-[#FF9933]/35 p-8 sm:p-12">
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-widest text-[#FF9D42]">
+                <span className="text-xs font-semibold uppercase tracking-widest text-[#FFC15E]">
                   Visit Our Showroom
                 </span>
                 <h2 className="mt-2 text-3xl font-bold">Find Us at Saroj Plaza, Bhayandar West</h2>
@@ -396,7 +403,7 @@ export default async function HomePage() {
               <div className="flex flex-wrap gap-3 lg:justify-end">
                 <a
                   href={SITE_CONFIG.contact.phoneHref}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#FF6A00] px-5 py-3 text-sm font-semibold text-white hover:bg-[#e55f00]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#FF9933] px-5 py-3 text-sm font-bold text-black hover:bg-[#FFC15E]"
                 >
                   <Phone className="h-4 w-4" /> Call {SITE_CONFIG.contact.phoneDisplay}
                 </a>
@@ -404,9 +411,9 @@ export default async function HomePage() {
                   href={SITE_CONFIG.contact.whatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#292929] bg-[#141414] px-5 py-3 text-sm font-semibold text-white hover:border-[#FF6A00]"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#292929] bg-[#141414] px-5 py-3 text-sm font-semibold text-white hover:border-[#FF9933]"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#FF9D42]" /> WhatsApp Store
+                  <MessageCircle className="h-4 w-4 text-[#FFC15E]" /> WhatsApp Store
                 </a>
                 <a
                   href={SITE_CONFIG.address.mapsUrl}

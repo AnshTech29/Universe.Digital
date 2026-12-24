@@ -140,13 +140,13 @@ export default function CheckoutPage() {
               </div>
               <div className="flex justify-between">
                 <span className="text-zinc-400">Fulfillment</span>
-                <span className="font-semibold text-[#FF9D42]">{completedOrder.fulfillmentStatus}</span>
+                <span className="font-semibold text-[#FFC15E]">{completedOrder.fulfillmentStatus}</span>
               </div>
             </div>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <Link
                 href={`/track-order?orderNumber=${completedOrder.orderNumber}`}
-                className="rounded-xl bg-[#FF6A00] px-5 py-2.5 text-sm font-semibold text-white"
+                className="rounded-xl bg-[#FF9933] px-5 py-2.5 text-sm font-semibold text-white"
               >
                 Track Order
               </Link>
@@ -159,7 +159,7 @@ export default function CheckoutPage() {
             </div>
           </div>
         ) : sandboxStep ? (
-          <div className="mx-auto max-w-lg rounded-3xl border border-[#FF6A00]/40 bg-[#141414] p-8 space-y-5">
+          <div className="mx-auto max-w-lg rounded-3xl border border-[#FF9933]/40 bg-[#141414] p-8 space-y-5">
             <div className="flex items-center gap-2 text-amber-400 text-xs font-semibold uppercase">
               <ShieldAlert className="h-4 w-4" /> Razorpay Test / Sandbox Mode
             </div>
@@ -178,7 +178,7 @@ export default function CheckoutPage() {
               </div>
               <div className="flex justify-between font-bold text-base pt-2">
                 <span>Payable</span>
-                <span className="text-[#FF9D42]">{formatINR(sandboxStep.amount)}</span>
+                <span className="text-[#FFC15E]">{formatINR(sandboxStep.amount)}</span>
               </div>
             </div>
             <div className="flex gap-3">
@@ -211,7 +211,7 @@ export default function CheckoutPage() {
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
                       placeholder="Full Name"
-                      className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF6A00]"
+                      className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF9933]"
                     />
                     <input
                       required
@@ -219,34 +219,34 @@ export default function CheckoutPage() {
                       value={customerEmail}
                       onChange={(e) => setCustomerEmail(e.target.value)}
                       placeholder="Email Address"
-                      className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF6A00]"
+                      className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF9933]"
                     />
                     <input
                       required
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
                       placeholder="Phone / WhatsApp Number"
-                      className="sm:col-span-2 rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF6A00]"
+                      className="sm:col-span-2 rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF9933]"
                     />
                     <input
                       required
                       value={line1}
                       onChange={(e) => setLine1(e.target.value)}
                       placeholder="Address Line 1 (Flat / Building / Street)"
-                      className="sm:col-span-2 rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF6A00]"
+                      className="sm:col-span-2 rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF9933]"
                     />
                     <input
                       value={line2}
                       onChange={(e) => setLine2(e.target.value)}
                       placeholder="Landmark (Optional)"
-                      className="sm:col-span-2 rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF6A00]"
+                      className="sm:col-span-2 rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF9933]"
                     />
                     <input
                       required
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
                       placeholder="City"
-                      className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF6A00]"
+                      className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF9933]"
                     />
                     <div className="grid grid-cols-2 gap-3">
                       <input
@@ -254,14 +254,14 @@ export default function CheckoutPage() {
                         value={state}
                         onChange={(e) => setState(e.target.value)}
                         placeholder="State"
-                        className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF6A00]"
+                        className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF9933]"
                       />
                       <input
                         required
                         value={pincode}
                         onChange={(e) => setPincode(e.target.value)}
                         placeholder="Pincode"
-                        className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF6A00]"
+                        className="rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF9933]"
                       />
                     </div>
                   </div>
@@ -284,11 +284,11 @@ export default function CheckoutPage() {
                           onClick={() => setPaymentMethod(m.id as typeof paymentMethod)}
                           className={`flex items-center gap-3 rounded-xl border p-3.5 text-left text-sm font-medium transition-colors ${
                             paymentMethod === m.id
-                              ? "border-[#FF6A00] bg-[#FF6A00]/10 text-white"
+                              ? "border-[#FF9933] bg-[#FF9933]/10 text-white"
                               : "border-[#292929] bg-[#090909] text-zinc-400"
                           }`}
                         >
-                          <Icon className="h-4 w-4 text-[#FF6A00]" />
+                          <Icon className="h-4 w-4 text-[#FF9933]" />
                           <span>{m.label}</span>
                         </button>
                       );
@@ -299,7 +299,7 @@ export default function CheckoutPage() {
                     onChange={(e) => setNotes(e.target.value)}
                     rows={2}
                     placeholder="Delivery instructions or GST billing company name (optional)"
-                    className="w-full rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF6A00]"
+                    className="w-full rounded-xl border border-[#292929] bg-[#090909] px-4 py-2.5 text-sm outline-none focus:border-[#FF9933]"
                   />
                 </div>
               </div>
@@ -321,12 +321,12 @@ export default function CheckoutPage() {
                   </div>
                   <div className="border-t border-[#292929] pt-4 flex justify-between text-lg font-bold">
                     <span>Total Payable</span>
-                    <span className="text-[#FF9D42]">{formatINR(cartSubtotal)}</span>
+                    <span className="text-[#FFC15E]">{formatINR(cartSubtotal)}</span>
                   </div>
                   <button
                     type="submit"
                     disabled={submitting || cartItems.length === 0}
-                    className="w-full rounded-xl bg-[#FF6A00] py-3.5 text-sm font-semibold text-white hover:bg-[#e55f00] disabled:opacity-40"
+                    className="w-full rounded-xl bg-[#FF9933] py-3.5 text-sm font-semibold text-white hover:bg-[#E67E00] disabled:opacity-40"
                   >
                     {submitting ? "Processing Order..." : "Place Order"}
                   </button>

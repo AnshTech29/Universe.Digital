@@ -154,7 +154,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           className={`fixed bottom-5 right-5 z-50 rounded-xl border px-4 py-3 text-sm font-medium shadow-2xl backdrop-blur-md transition-all ${
             toast.type === "error"
               ? "border-red-500/40 bg-red-950/90 text-red-100"
-              : "border-[#FF6A00]/40 bg-[#141414]/95 text-white"
+              : "border-[#FF9933]/40 bg-[#141414]/95 text-white"
           }`}
         >
           {toast.message}

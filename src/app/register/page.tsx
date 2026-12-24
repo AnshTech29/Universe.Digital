@@ -47,7 +47,7 @@ export default function RegisterPage() {
       <main className="mx-auto max-w-md px-4 py-14">
         <div className="rounded-3xl border border-[#292929] bg-[#141414] p-8 space-y-6">
           <div className="text-center">
-            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FF6A00]/15 text-[#FF6A00]">
+            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FF9933]/15 text-[#FF9933]">
               <UserPlus className="h-5 w-5" />
             </div>
             <h1 className="text-2xl font-bold">Create Account</h1>
@@ -60,7 +60,7 @@ export default function RegisterPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Full Name"
-              className="w-full rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF6A00]"
+              className="w-full rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF9933]"
             />
             <input
               required
@@ -68,14 +68,14 @@ export default function RegisterPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email address"
-              className="w-full rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF6A00]"
+              className="w-full rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF9933]"
             />
             <input
               required
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="Phone / WhatsApp (+91...)"
-              className="w-full rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF6A00]"
+              className="w-full rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF9933]"
             />
             <input
               required
@@ -84,7 +84,7 @@ export default function RegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Password (min 8 characters)"
-              className="w-full rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF6A00]"
+              className="w-full rounded-xl border border-[#292929] bg-[#090909] px-4 py-3 text-sm outline-none focus:border-[#FF9933]"
             />
 
             <div className="space-y-2 rounded-xl border border-[#292929] bg-[#090909] p-3 text-xs text-zinc-300">
@@ -93,7 +93,7 @@ export default function RegisterPage() {
                   type="checkbox"
                   checked={emailOptIn}
                   onChange={(e) => setEmailOptIn(e.target.checked)}
-                  className="mt-0.5 accent-[#FF6A00]"
+                  className="mt-0.5 accent-[#FF9933]"
                 />
                 <span>Receive new laptop launches and seasonal offers via Email</span>
               </label>
@@ -102,7 +102,7 @@ export default function RegisterPage() {
                   type="checkbox"
                   checked={whatsappOptIn}
                   onChange={(e) => setWhatsappOptIn(e.target.checked)}
-                  className="mt-0.5 accent-[#FF6A00]"
+                  className="mt-0.5 accent-[#FF9933]"
                 />
                 <span>Receive order updates & stock alerts on WhatsApp</span>
               </label>
@@ -111,7 +111,7 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-[#FF6A00] py-3 text-sm font-semibold text-white hover:bg-[#e55f00] disabled:opacity-50"
+              className="w-full rounded-xl bg-[#FF9933] py-3 text-sm font-semibold text-white hover:bg-[#E67E00] disabled:opacity-50"
             >
               {loading ? "Creating Account..." : "Create Account"}
             </button>
@@ -119,7 +119,7 @@ export default function RegisterPage() {
 
           <p className="text-center text-xs text-zinc-400">
             Already have an account?{" "}
-            <Link href="/login" className="font-semibold text-[#FF9D42] hover:underline">
+            <Link href="/login" className="font-semibold text-[#FFC15E] hover:underline">
               Sign in
             </Link>
           </p>
