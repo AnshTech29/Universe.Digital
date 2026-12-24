@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #090909;
+  --bg-secondary: #141414;
+  --accent-saffron: #ff9933;
+  --accent-saffron-gold: #ffc15e;
+  --accent-saffron-deep: #d97706;
+  --border-subtle: #292929;
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+  --font-space-grotesk: "Space Grotesk", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-inter);
+    background-color: #090909;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-space-grotesk);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.saffron-glow-card {
+  background: radial-gradient(120% 100% at 50% 0%, rgba(255, 153, 51, 0.16) 0%, rgba(20, 20, 20, 0.96) 62%);
+}
+
+.orange-glow-card {
+  background: radial-gradient(120% 100% at 50% 0%, rgba(255, 153, 51, 0.18) 0%, rgba(20, 20, 20, 0.96) 65%);
+}
+
+@keyframes rgb-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.rgb-border-bar {
+  background: linear-gradient(90deg, #ff007f, #a855f7, #2563eb, #00f5ff, #22c55e, #ff007f);
+  background-size: 300% 100%;
+  animation: rgb-shift 6s linear infinite;
+}
+
+.rgb-glow-card {
+  background: radial-gradient(120% 100% at 50% 0%, rgba(168, 85, 247, 0.18) 0%, rgba(0, 245, 255, 0.07) 40%, rgba(12, 12, 24, 0.96) 75%);
+}
