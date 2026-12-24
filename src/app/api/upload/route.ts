@@ -31,18 +31,58 @@ export async function POST(req: NextRequest) {
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    const ext = path.extname(file.name) || (file.type === "application/pdf" ? ".pdf" : ".jpg");
-    const safeName = `${Date.now()}-${crypto.randomBytes(6).toString("hex")}${ext.toLowerCase()}`;
-    const uploadDir = path.join(process.cwd(), "public", "uploads");
-    await fs.mkdir(uploadDir, { recursive: true });
-    await fs.writeFile(path.join(uploadDir, safeName), buffer);
+    // 1. If Vercel Blob token is configured, upload directly to Vercel Blob
+    if (process.env.BLOB_READ_WRITE_TOKEN) {
+      const ext = path.extname(file.name) || (file.type === "application/pdf" ? ".pdf" : ".jpg");
+      const safeName = `uploads/${Date.now()}-${crypto.randomBytes(6).toString("hex")}${ext.toLowerCase()}`;
+      const blobRes = await fetch(`https://blob.vercel-storage.com/${safeName}`, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${process.env.BLOB_READ_WRITE_TOKEN}`,
+          "content-type": file.type,
+        },
+        body: buffer,
+      });
+      if (blobRes.ok) {
+        const blobData = (await blobRes.json()) as { url: string };
+        return NextResponse.json({
+          url: blobData.url,
+          name: file.name,
+          type: file.type === "application/pdf" ? "PDF" : "IMAGE",
+          size: file.size,
+        });
+      }
+    }
 
-    return NextResponse.json({
-      url: `/uploads/${safeName}`,
-      name: file.name,
-      type: file.type === "application/pdf" ? "PDF" : "IMAGE",
-      size: file.size,
-    });
+    // 2. Local filesystem write (works in local dev/self-hosted Node; falls back to data URL on read-only serverless like Vercel)
+    try {
+      const ext = path.extname(file.name) || (file.type === "application/pdf" ? ".pdf" : ".jpg");
+      const safeName = `${Date.now()}-${crypto.randomBytes(6).toString("hex")}${ext.toLowerCase()}`;
+      const uploadDir = path.join(process.cwd(), "public", "uploads");
+      await fs.mkdir(uploadDir, { recursive: true });
+      await fs.writeFile(path.join(uploadDir, safeName), buffer);
+
+      return NextResponse.json({
+        url: `/uploads/${safeName}`,
+        name: file.name,
+        type: file.type === "application/pdf" ? "PDF" : "IMAGE",
+        size: file.size,
+      });
+    } catch {
+      if (file.size <= 2 * 1024 * 1024) {
+        const dataUrl = `data:${file.type};base64,${buffer.toString("base64")}`;
+        return NextResponse.json({
+          url: dataUrl,
+          name: file.name,
+          type: file.type === "application/pdf" ? "PDF" : "IMAGE",
+          size: file.size,
+        });
+      }
+      return NextResponse.json(
+        { error: "Serverless storage requires BLOB_READ_WRITE_TOKEN for files over 2MB." },
+        { status: 500 }
+      );
+    }
   } catch (err) {
     console.error("Upload error:", err);
     return NextResponse.json({ error: "File upload failed" }, { status: 500 });
