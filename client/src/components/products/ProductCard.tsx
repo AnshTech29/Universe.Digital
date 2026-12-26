@@ -66,7 +66,9 @@ export function ProductCard({
 
   return (
     <div
-      className={`group relative flex flex-col overflow-hidden rounded-2xl border ${theme.border} ${theme.bgCard} transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl`}
+      className={`group relative flex flex-col overflow-hidden rounded-2xl ${
+        theme.key === "gaming" ? "rgb-keyboard-card" : `border ${theme.border} ${theme.bgCard}`
+      } transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl`}
     >
       <Link to={`/products/${product.slug}`} className="relative aspect-[4/3] w-full overflow-hidden bg-black/30">
         <img

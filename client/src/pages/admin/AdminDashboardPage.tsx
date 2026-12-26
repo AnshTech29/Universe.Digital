@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { AlertTriangle, Boxes, IndianRupee, Megaphone, Package, ShoppingBag, Users } from "lucide-react";
+import { AlertTriangle, BellRing, Boxes, IndianRupee, Megaphone, Package, ShoppingBag, Users } from "lucide-react";
+import { useStore } from "@/context/StoreContext";
 import { apiFetch } from "@/lib/api";
 import { formatINR } from "@/lib/utils";
 
@@ -45,6 +46,7 @@ interface OverviewData {
 }
 
 export function AdminDashboardPage() {
+  const { pushPermission, enableBackgroundPush } = useStore();
   const [data, setData] = useState<OverviewData | null>(null);
 
   useEffect(() => {
@@ -76,7 +78,16 @@ export function AdminDashboardPage() {
           <h1 className="text-2xl font-bold">Business Overview</h1>
           <p className="text-xs text-zinc-400">Live metrics from Universe.Digital Supabase database</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          {pushPermission !== "granted" && pushPermission !== "unsupported" && (
+            <button
+              type="button"
+              onClick={() => void enableBackgroundPush()}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#FF9933]/50 bg-[#FF9933]/15 px-4 py-2 text-xs font-semibold text-[#FFC15E] hover:bg-[#FF9933]/25"
+            >
+              <BellRing className="h-3.5 w-3.5" /> Enable Background Alerts
+            </button>
+          )}
           <Link to="/admin/products" className="rounded-xl bg-[#FF9933] px-4 py-2 text-xs font-semibold text-white">
             + Add Product
           </Link>

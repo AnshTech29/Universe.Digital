@@ -1,5 +1,11 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, apiUrl } from "@/lib/api";
+import {
+  isPushSupported,
+  requestAndSubscribePush,
+  subscribeDeviceToPush,
+  unsubscribeDeviceFromPush,
+} from "@/lib/pushNotifications";
 
 export interface CartProduct {
   id: string;
@@ -30,6 +36,16 @@ export interface AuthUser {
   role: "ADMIN" | "CUSTOMER";
 }
 
+export interface AppNotification {
+  id: string;
+  type: string;
+  title: string;
+  message: string;
+  linkUrl?: string | null;
+  isRead: boolean;
+  createdAt: string;
+}
+
 interface StoreContextValue {
   user: AuthUser | null;
   authLoaded: boolean;
@@ -37,8 +53,15 @@ interface StoreContextValue {
   cartCount: number;
   cartSubtotal: number;
   loadingCart: boolean;
+  notifications: AppNotification[];
+  unreadCount: number;
+  pushPermission: NotificationPermission | "unsupported";
   refreshAuth: () => Promise<void>;
   refreshCart: () => Promise<void>;
+  refreshNotifications: () => Promise<void>;
+  enableBackgroundPush: () => Promise<void>;
+  markNotificationRead: (id?: string) => Promise<void>;
+  logoutDevice: () => Promise<void>;
   addToCart: (productId: string, quantity?: number) => Promise<boolean>;
   updateCartQty: (itemId: string, quantity: number) => Promise<void>;
   notify: (message: string, type?: "success" | "error") => void;
@@ -51,11 +74,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [authLoaded, setAuthLoaded] = useState(false);
   const [cartItems, setCartItems] = useState<CartItemType[]>([]);
   const [loadingCart, setLoadingCart] = useState(true);
+  const [notifications, setNotifications] = useState<AppNotification[]>([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [pushPermission, setPushPermission] = useState<NotificationPermission | "unsupported">(
+    isPushSupported() ? Notification.permission : "unsupported"
+  );
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null);
 
   const notify = useCallback((message: string, type: "success" | "error" = "success") => {
     setToast({ message, type });
-    setTimeout(() => setToast(null), 3500);
+    setTimeout(() => setToast(null), 4000);
   }, []);
 
   const refreshAuth = useCallback(async () => {
@@ -86,9 +114,109 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  const refreshNotifications = useCallback(async () => {
+    try {
+      const res = await apiFetch("/api/notifications", { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        setNotifications(data.notifications ?? []);
+        setUnreadCount(data.unreadCount ?? 0);
+      }
+    } catch {
+      // ignore transient errors
+    }
+  }, []);
+
   useEffect(() => {
     refreshAuth();
     refreshCart();
+  }, [refreshAuth, refreshCart]);
+
+  // Persistent device notification sync + live SSE stream whenever logged in
+  useEffect(() => {
+    if (!user) {
+      setNotifications([]);
+      setUnreadCount(0);
+      return;
+    }
+
+    refreshNotifications();
+
+    if (isPushSupported()) {
+      setPushPermission(Notification.permission);
+      if (Notification.permission === "granted") {
+        void subscribeDeviceToPush();
+      }
+    }
+
+    const es = new EventSource(apiUrl("/api/notifications/stream"), { withCredentials: true });
+    es.addEventListener("notification", (event) => {
+      try {
+        const item = JSON.parse((event as MessageEvent).data) as AppNotification;
+        setNotifications((prev) => [item, ...prev.filter((n) => n.id !== item.id)].slice(0, 30));
+        setUnreadCount((c) => c + 1);
+        notify(`${item.title}: ${item.message}`, "success");
+
+        // Also show native desktop notification if permission granted and tab is hidden
+        if (isPushSupported() && Notification.permission === "granted" && document.hidden) {
+          navigator.serviceWorker.getRegistration("/sw.js").then((reg) => {
+            reg?.showNotification(item.title, {
+              body: item.message,
+              icon: "/favicon.svg",
+              badge: "/favicon.svg",
+              data: { url: item.linkUrl || "/" },
+            });
+          });
+        }
+      } catch {
+        // ignore parse errors
+      }
+    });
+
+    return () => {
+      es.close();
+    };
+  }, [user, refreshNotifications, notify]);
+
+  const enableBackgroundPush = useCallback(async () => {
+    const result = await requestAndSubscribePush();
+    if (result === "granted") {
+      setPushPermission("granted");
+      notify("Background device alerts enabled! You will receive updates even when tabs are closed.");
+    } else if (result === "denied") {
+      setPushPermission("denied");
+      notify("Notification permission blocked in browser settings.", "error");
+    } else {
+      notify("Push notifications are not supported in this browser.", "error");
+    }
+  }, [notify]);
+
+  const markNotificationRead = useCallback(async (id?: string) => {
+    const res = await apiFetch("/api/notifications/read", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(id ? { id } : { all: true }),
+    });
+    if (res.ok) {
+      if (id) {
+        setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, isRead: true } : n)));
+        setUnreadCount((c) => Math.max(0, c - 1));
+      } else {
+        setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+        setUnreadCount(0);
+      }
+    }
+  }, []);
+
+  const logoutDevice = useCallback(async () => {
+    const endpoint = await unsubscribeDeviceFromPush();
+    await apiFetch("/api/auth/logout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ endpoint }),
+    });
+    await refreshAuth();
+    await refreshCart();
   }, [refreshAuth, refreshCart]);
 
   const addToCart = useCallback(
@@ -147,8 +275,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         cartCount,
         cartSubtotal,
         loadingCart,
+        notifications,
+        unreadCount,
+        pushPermission,
         refreshAuth,
         refreshCart,
+        refreshNotifications,
+        enableBackgroundPush,
+        markNotificationRead,
+        logoutDevice,
         addToCart,
         updateCartQty,
         notify,
@@ -157,7 +292,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       {children}
       {toast && (
         <div
-          className={`fixed bottom-5 right-5 z-50 rounded-xl border px-4 py-3 text-sm font-medium shadow-2xl backdrop-blur-md transition-all ${
+          className={`fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border px-4 py-3 text-sm font-medium shadow-2xl backdrop-blur-md transition-all ${
             toast.type === "error"
               ? "border-red-500/40 bg-red-950/90 text-red-100"
               : "border-[#FF9933]/40 bg-[#141414]/95 text-white"

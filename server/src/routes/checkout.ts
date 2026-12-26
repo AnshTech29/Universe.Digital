@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { Router } from "express";
 import { z } from "zod";
+import { notifyAdmins, notifyCustomer } from "../lib/notifications.js";
 import { prisma } from "../lib/prisma.js";
 import { createPaymentOrder, verifyRazorpaySignature } from "../lib/razorpay.js";
 import { getSessionFromRequest, GUEST_CART_COOKIE_NAME } from "../lib/session.js";
@@ -164,17 +165,25 @@ router.post("/", async (req, res) => {
         where: session ? { userId: session.userId } : { guestToken },
       });
 
-      await tx.notification.create({
-        data: {
-          type: "ORDER",
-          title: `New Order ${order.orderNumber}`,
-          message: `${order.customerName} placed an order worth ₹${order.totalAmount.toLocaleString("en-IN")} (${parsed.data.fulfillmentType}).`,
-          linkUrl: "/admin/orders",
-        },
-      });
-
       return { order, paymentOrder };
     });
+
+    await notifyAdmins({
+      type: "ORDER",
+      title: `New Order ${result.order.orderNumber}`,
+      message: `${result.order.customerName} placed an order worth ₹${result.order.totalAmount.toLocaleString("en-IN")} (${parsed.data.fulfillmentType}).`,
+      linkUrl: "/admin/orders",
+    });
+
+    if (session?.userId) {
+      await notifyCustomer({
+        userId: session.userId,
+        type: "ORDER",
+        title: `Order ${result.order.orderNumber} Placed`,
+        message: `Thank you ${result.order.customerName}! Your order worth ₹${result.order.totalAmount.toLocaleString("en-IN")} is ${result.order.fulfillmentStatus}. You will be notified once delivery timing is scheduled.`,
+        linkUrl: `/track-order?orderNumber=${result.order.orderNumber}`,
+      });
+    }
 
     res.status(201).json(result);
   } catch (err) {
@@ -240,6 +249,23 @@ router.post("/verify", async (req, res, next) => {
         providerPaymentId: paymentId,
       },
     });
+
+    await notifyAdmins({
+      type: "ORDER",
+      title: `Payment Verified · ${updated.orderNumber}`,
+      message: `${updated.customerName} completed payment of ₹${updated.totalAmount.toLocaleString("en-IN")}.`,
+      linkUrl: "/admin/orders",
+    });
+
+    if (updated.customerId) {
+      await notifyCustomer({
+        userId: updated.customerId,
+        type: "ORDER",
+        title: `Payment Confirmed for ${updated.orderNumber}`,
+        message: `Your payment of ₹${updated.totalAmount.toLocaleString("en-IN")} is verified. Order status: ${updated.fulfillmentStatus}.`,
+        linkUrl: `/track-order?orderNumber=${updated.orderNumber}`,
+      });
+    }
 
     res.json({ order: updated, isSandbox: isSandboxOrder });
   } catch (err) {

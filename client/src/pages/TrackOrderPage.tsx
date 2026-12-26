@@ -15,6 +15,7 @@ interface TrackedOrder {
   fulfillmentStatus: string;
   trackingNumber: string | null;
   courierName: string | null;
+  estimatedDelivery: string | null;
   createdAt: string;
   items: Array<{ id: string; productName: string; quantity: number; unitPrice: number }>;
 }
@@ -105,6 +106,11 @@ export function TrackOrderPage() {
               <div>
                 <span className="text-zinc-400">Payment:</span> {order.paymentStatus}
               </div>
+              {order.estimatedDelivery && (
+                <div className="col-span-2 text-emerald-400">
+                  Estimated Delivery: <strong>{order.estimatedDelivery}</strong>
+                </div>
+              )}
               {order.trackingNumber && (
                 <div className="col-span-2">
                   <span className="text-zinc-400">Tracking:</span> {order.courierName || "Courier"} ·{" "}

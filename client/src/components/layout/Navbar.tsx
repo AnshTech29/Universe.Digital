@@ -12,6 +12,7 @@ import {
   Wrench,
   X,
 } from "lucide-react";
+import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { SITE_CONFIG } from "@/config/site";
 import { type CategoryTheme, getThemeByKey } from "@/config/themes";
 import { useStore } from "@/context/StoreContext";
@@ -392,6 +393,8 @@ export function Navbar({ themeKey = "default" }: { themeKey?: string }) {
 
           {/* Right Actions */}
           <div className="flex items-center gap-2 shrink-0">
+            <NotificationBell borderClass={theme.border} />
+
             <Link
               to="/wishlist"
               aria-label="Wishlist"

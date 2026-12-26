@@ -12,16 +12,18 @@ import {
   Settings,
   ShoppingBag,
   Users,
+  Wrench,
   X,
 } from "lucide-react";
+import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { useStore } from "@/context/StoreContext";
-import { apiFetch } from "@/lib/api";
 
 const NAV_ITEMS = [
   { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/products", label: "Products", icon: Package },
   { href: "/admin/inventory", label: "Inventory", icon: Boxes },
   { href: "/admin/orders", label: "Orders", icon: ShoppingBag },
+  { href: "/admin/service-bookings", label: "Service Bookings", icon: Wrench },
   { href: "/admin/customers", label: "Customers", icon: Users },
   { href: "/admin/sell-requests", label: "Sell Requests", icon: RefreshCw },
   { href: "/admin/broadcasts", label: "Broadcast Center", icon: Megaphone },
@@ -29,7 +31,7 @@ const NAV_ITEMS = [
 ];
 
 export function AdminShell() {
-  const { user, authLoaded, refreshAuth } = useStore();
+  const { user, authLoaded, logoutDevice } = useStore();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -49,8 +51,7 @@ export function AdminShell() {
   }
 
   const handleLogout = async () => {
-    await apiFetch("/api/auth/logout", { method: "POST" });
-    await refreshAuth();
+    await logoutDevice();
     navigate("/admin/login");
   };
 
@@ -131,9 +132,12 @@ export function AdminShell() {
               Signed in as <strong className="text-white">{user.name}</strong>
             </span>
           </div>
-          <Link to="/catalog" className="text-xs text-[#FFC15E] hover:underline">
-            Live Storefront →
-          </Link>
+          <div className="flex items-center gap-3">
+            <NotificationBell borderClass="border-zinc-800" />
+            <Link to="/catalog" className="text-xs text-[#FFC15E] hover:underline">
+              Live Storefront →
+            </Link>
+          </div>
         </header>
 
         <main className="flex-1 p-4 lg:p-8">

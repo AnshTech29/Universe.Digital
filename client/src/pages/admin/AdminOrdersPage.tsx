@@ -15,6 +15,7 @@ interface AdminOrder {
   fulfillmentStatus: string;
   trackingNumber: string | null;
   courierName: string | null;
+  estimatedDelivery: string | null;
   createdAt: string;
   items: Array<{ id: string; productName: string; quantity: number; unitPrice: number }>;
 }
@@ -25,12 +26,17 @@ export function AdminOrdersPage() {
   const { notify } = useStore();
   const [orders, setOrders] = useState<AdminOrder[]>([]);
   const [statusFilter, setStatusFilter] = useState("ALL");
+  const [etaDrafts, setEtaDrafts] = useState<Record<string, string>>({});
 
   const load = async () => {
     const res = await apiFetch(`/api/admin/orders?status=${statusFilter}`, { cache: "no-store" });
     if (res.ok) {
       const data = await res.json();
-      setOrders(data.orders ?? []);
+      const list: AdminOrder[] = data.orders ?? [];
+      setOrders(list);
+      const map: Record<string, string> = {};
+      for (const o of list) map[o.id] = o.estimatedDelivery || "";
+      setEtaDrafts(map);
     }
   };
 
@@ -45,7 +51,7 @@ export function AdminOrdersPage() {
       body: JSON.stringify(patch),
     });
     if (res.ok) {
-      notify("Order updated");
+      notify("Order updated & customer notified");
       load();
     } else {
       notify("Failed to update order", "error");
@@ -57,7 +63,9 @@ export function AdminOrdersPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">Order Management</h1>
-          <p className="text-xs text-zinc-400">Manage fulfillment, payment status, tracking, and cancellations</p>
+          <p className="text-xs text-zinc-400">
+            Update fulfillment, payment status, and delivery ETA (sends live & background push alerts to customer)
+          </p>
         </div>
         <select
           value={statusFilter}
@@ -131,6 +139,22 @@ export function AdminOrdersPage() {
                     ))}
                   </select>
                 </label>
+
+                <div className="flex flex-1 min-w-[240px] items-center gap-2">
+                  <input
+                    value={etaDrafts[o.id] ?? ""}
+                    onChange={(e) => setEtaDrafts((prev) => ({ ...prev, [o.id]: e.target.value }))}
+                    placeholder="Delivery ETA (e.g. Today 5:00 PM – 7:00 PM)"
+                    className="flex-1 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-white outline-none focus:border-[#FF9933]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => updateOrder(o.id, { estimatedDelivery: etaDrafts[o.id] || "" })}
+                    className="rounded-lg bg-[#FF9933] px-3 py-1.5 font-semibold text-black hover:bg-[#FFC15E]"
+                  >
+                    Send ETA
+                  </button>
+                </div>
               </div>
             </div>
           ))}

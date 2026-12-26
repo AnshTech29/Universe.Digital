@@ -188,18 +188,18 @@ export function HomePage() {
 
         {/* GAMING COLLECTION */}
         {gamingProducts.length > 0 && (
-          <section className="my-10 relative bg-[#05050C] overflow-hidden">
-            <div className="rgb-border-bar h-1 w-full" />
+          <section className="my-10 relative bg-[#05050A] overflow-hidden">
+            <div className="rgb-border-bar h-1.5 w-full" />
             <div className="rgb-glow-card py-16">
               <div className="mx-auto max-w-7xl px-4">
                 <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
                   <div>
-                    <div className="inline-flex items-center gap-2 rounded-full border border-purple-500/40 bg-purple-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#00F5FF]">
-                      <span className="h-2 w-2 rounded-full bg-[#FF007F] animate-pulse" />
-                      RGB Spectrum · ROG Strix & TUF Gaming
+                    <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/70 px-3 py-1 text-[11px] font-bold uppercase tracking-widest">
+                      <span className="h-2 w-2 rounded-full bg-[#00FF87] animate-pulse" />
+                      <span className="rgb-keyboard-text">Mechanical RGB Spectrum · ROG & TUF</span>
                     </div>
                     <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
-                      Gaming Arena Collection
+                      <span className="rgb-keyboard-text">RGB</span> Gaming Arena Collection
                     </h2>
                     <p className="mt-1 text-sm text-slate-300">
                       240Hz Nebula displays, GeForce RTX 40-Series GPUs, and liquid-metal thermal performance.
@@ -207,7 +207,7 @@ export function HomePage() {
                   </div>
                   <Link
                     to="/category/gaming"
-                    className="rounded-xl bg-gradient-to-r from-[#FF007F] via-[#A855F7] to-[#2563EB] px-5 py-2.5 text-xs font-bold text-white shadow-[0_0_25px_rgba(168,85,247,0.4)] hover:opacity-95"
+                    className="rgb-keyboard-btn rounded-xl px-5 py-2.5 text-xs font-bold hover:opacity-95"
                   >
                     Enter RGB Gaming Zone →
                   </Link>
@@ -219,7 +219,7 @@ export function HomePage() {
                 </div>
               </div>
             </div>
-            <div className="rgb-border-bar h-1 w-full" />
+            <div className="rgb-border-bar h-1.5 w-full" />
           </section>
         )}
 

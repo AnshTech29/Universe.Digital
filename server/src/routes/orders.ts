@@ -52,6 +52,7 @@ router.get("/track", async (req, res, next) => {
         fulfillmentStatus: order.fulfillmentStatus,
         trackingNumber: order.trackingNumber,
         courierName: order.courierName,
+        estimatedDelivery: order.estimatedDelivery,
         createdAt: order.createdAt,
         items: order.items,
       },

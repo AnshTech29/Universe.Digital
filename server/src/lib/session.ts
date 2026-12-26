@@ -24,7 +24,12 @@ function getSecret(): string {
   return secret;
 }
 
-export function signSessionToken(payload: Omit<SessionPayload, "exp">, ttlSeconds = 60 * 60 * 24 * 7): string {
+const PERSISTENT_TTL_SECONDS = 60 * 60 * 24 * 365; // Persistent on device until explicit logout
+
+export function signSessionToken(
+  payload: Omit<SessionPayload, "exp">,
+  ttlSeconds = PERSISTENT_TTL_SECONDS
+): string {
   const fullPayload: SessionPayload = {
     ...payload,
     exp: Math.floor(Date.now() / 1000) + ttlSeconds,
@@ -69,7 +74,7 @@ export function setSessionCookie(res: Response, token: string): void {
     sameSite: env.isProduction ? "none" : "lax",
     secure: env.isProduction,
     path: "/",
-    maxAge: 1000 * 60 * 60 * 24 * 7,
+    maxAge: 1000 * 60 * 60 * 24 * 365,
   });
 }
 

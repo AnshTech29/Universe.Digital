@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { Router } from "express";
 import { z } from "zod";
+import { notifyAdmins, notifyCustomer } from "../lib/notifications.js";
 import { prisma } from "../lib/prisma.js";
 import { getSessionFromRequest } from "../lib/session.js";
 
@@ -62,14 +63,22 @@ router.post("/sell-requests", async (req, res, next) => {
       include: { images: true },
     });
 
-    await prisma.notification.create({
-      data: {
-        type: "SELL_REQUEST",
-        title: `New Sell Request ${requestNumber}`,
-        message: `${parsed.data.fullName} submitted ${parsed.data.brand} ${parsed.data.model} (Expected ₹${parsed.data.expectedPrice.toLocaleString("en-IN")}).`,
-        linkUrl: "/admin/sell-requests",
-      },
+    await notifyAdmins({
+      type: "SELL_REQUEST",
+      title: `New Sell Request ${requestNumber}`,
+      message: `${parsed.data.fullName} submitted ${parsed.data.brand} ${parsed.data.model} (Expected ₹${parsed.data.expectedPrice.toLocaleString("en-IN")}).`,
+      linkUrl: "/admin/sell-requests",
     });
+
+    if (session?.userId) {
+      await notifyCustomer({
+        userId: session.userId,
+        type: "SELL_REQUEST",
+        title: `Trade-In ${requestNumber} Submitted`,
+        message: `We received your valuation request for ${parsed.data.brand} ${parsed.data.model}. Our team will send an offer shortly.`,
+        linkUrl: "/account",
+      });
+    }
 
     res.status(201).json({ sellRequest });
   } catch (err) {
@@ -105,6 +114,13 @@ router.post("/quotes", async (req, res, next) => {
         requirements: parsed.data.requirements.trim(),
         budget: parsed.data.budget?.trim() || null,
       },
+    });
+
+    await notifyAdmins({
+      type: "QUOTE",
+      title: `New Quote Request ${requestNumber}`,
+      message: `${quote.customerName} requested a custom/bulk quote.`,
+      linkUrl: "/admin/dashboard",
     });
 
     res.status(201).json({ quote });

@@ -151,6 +151,7 @@ CREATE TABLE IF NOT EXISTS "Order" (
   "razorpayPaymentId" TEXT,
   "trackingNumber" TEXT,
   "courierName" TEXT,
+  "estimatedDelivery" TEXT,
   "shippingAddressJson" TEXT NOT NULL,
   "notes" TEXT,
   "createdAt" TIMESTAMPTZ NOT NULL DEFAULT NOW(),
@@ -287,6 +288,40 @@ CREATE TABLE IF NOT EXISTS "AuditLog" (
   "entityId" TEXT,
   "detailsJson" TEXT,
   "createdAt" TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS "PushSubscription" (
+  "id" TEXT PRIMARY KEY,
+  "userId" TEXT NOT NULL REFERENCES "User"("id") ON DELETE CASCADE,
+  "role" TEXT NOT NULL DEFAULT 'CUSTOMER',
+  "endpoint" TEXT NOT NULL UNIQUE,
+  "p256dh" TEXT NOT NULL,
+  "auth" TEXT NOT NULL,
+  "userAgent" TEXT,
+  "createdAt" TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  "updatedAt" TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS "ServiceBooking" (
+  "id" TEXT PRIMARY KEY,
+  "bookingNumber" TEXT NOT NULL UNIQUE,
+  "customerId" TEXT REFERENCES "User"("id") ON DELETE SET NULL,
+  "customerName" TEXT NOT NULL,
+  "customerEmail" TEXT NOT NULL,
+  "customerPhone" TEXT NOT NULL,
+  "serviceType" TEXT NOT NULL,
+  "deviceModel" TEXT NOT NULL,
+  "issueDescription" TEXT NOT NULL,
+  "visitMode" TEXT NOT NULL DEFAULT 'DOORSTEP',
+  "address" TEXT,
+  "preferredSlot" TEXT,
+  "status" TEXT NOT NULL DEFAULT 'PENDING',
+  "technicianName" TEXT,
+  "technicianPhone" TEXT,
+  "estimatedArrival" TEXT,
+  "adminNotes" TEXT,
+  "createdAt" TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  "updatedAt" TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 -- Create public Storage bucket for product, trade-in, and banner uploads

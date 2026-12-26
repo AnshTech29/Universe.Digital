@@ -29,6 +29,7 @@ import { AdminLoginPage } from "@/pages/admin/AdminLoginPage";
 import { AdminOrdersPage } from "@/pages/admin/AdminOrdersPage";
 import { AdminProductsPage } from "@/pages/admin/AdminProductsPage";
 import { AdminSellRequestsPage } from "@/pages/admin/AdminSellRequestsPage";
+import { AdminServiceBookingsPage } from "@/pages/admin/AdminServiceBookingsPage";
 import { AdminSettingsPage } from "@/pages/admin/AdminSettingsPage";
 
 export function App() {
@@ -64,6 +65,7 @@ export function App() {
             <Route path="products" element={<AdminProductsPage />} />
             <Route path="inventory" element={<AdminInventoryPage />} />
             <Route path="orders" element={<AdminOrdersPage />} />
+            <Route path="service-bookings" element={<AdminServiceBookingsPage />} />
             <Route path="customers" element={<AdminCustomersPage />} />
             <Route path="sell-requests" element={<AdminSellRequestsPage />} />
             <Route path="broadcasts" element={<AdminBroadcastsPage />} />

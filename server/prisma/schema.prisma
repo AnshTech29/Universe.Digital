@@ -31,6 +31,8 @@ model User {
   broadcastCampaigns BroadcastCampaign[]
   broadcastReceipts  BroadcastRecipient[]
   notifications      Notification[]
+  pushSubscriptions  PushSubscription[]
+  serviceBookings    ServiceBooking[]
   auditLogs          AuditLog[]
 
   @@index([role])
@@ -204,6 +206,7 @@ model Order {
   razorpayPaymentId   String?
   trackingNumber      String?
   courierName         String?
+  estimatedDelivery   String?
   shippingAddressJson String
   notes               String?
   createdAt           DateTime @default(now())
@@ -389,4 +392,48 @@ model AuditLog {
 
   @@index([createdAt])
   @@index([entityType])
+}
+
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  role      String   @default("CUSTOMER") // ADMIN | CUSTOMER
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([role])
+}
+
+model ServiceBooking {
+  id               String   @id @default(cuid())
+  bookingNumber    String   @unique
+  customerId       String?
+  customerName     String
+  customerEmail    String
+  customerPhone    String
+  serviceType      String
+  deviceModel      String
+  issueDescription String
+  visitMode        String   @default("DOORSTEP") // DOORSTEP | IN_STORE
+  address          String?
+  preferredSlot    String?
+  status           String   @default("PENDING") // PENDING | CONFIRMED | TECHNICIAN_ASSIGNED | ON_THE_WAY | TECHNICIAN_UNAVAILABLE | COMPLETED | CANCELLED
+  technicianName   String?
+  technicianPhone  String?
+  estimatedArrival String?
+  adminNotes       String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  customer User? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+
+  @@index([customerId])
+  @@index([status])
 }

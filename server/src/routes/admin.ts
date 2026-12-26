@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
 import { isEmailLiveConfigured, sendEmailMessage } from "../lib/mailer.js";
+import { notifyCustomer } from "../lib/notifications.js";
 import { prisma } from "../lib/prisma.js";
 import { computeStockStatus, slugify } from "../lib/utils.js";
 import { isWhatsAppLiveConfigured, sendWhatsAppMessage } from "../lib/whatsapp.js";
@@ -473,11 +474,29 @@ router.patch("/orders/:id", async (req, res, next) => {
           paymentStatus: body.paymentStatus || existing.paymentStatus,
           trackingNumber: body.trackingNumber !== undefined ? body.trackingNumber : existing.trackingNumber,
           courierName: body.courierName !== undefined ? body.courierName : existing.courierName,
+          estimatedDelivery:
+            body.estimatedDelivery !== undefined ? body.estimatedDelivery : existing.estimatedDelivery,
           notes: body.notes !== undefined ? body.notes : existing.notes,
         },
         include: { items: true },
       });
     });
+
+    if (updated.customerId) {
+      const etaText = updated.estimatedDelivery
+        ? ` Estimated delivery: ${updated.estimatedDelivery}.`
+        : "";
+      const trackingText = updated.trackingNumber
+        ? ` Tracking: ${updated.courierName || "Courier"} #${updated.trackingNumber}.`
+        : "";
+      await notifyCustomer({
+        userId: updated.customerId,
+        type: "ORDER",
+        title: `Order ${updated.orderNumber} · ${updated.fulfillmentStatus}`,
+        message: `Your order status is now ${updated.fulfillmentStatus}.${etaText}${trackingText}`,
+        linkUrl: `/track-order?orderNumber=${updated.orderNumber}`,
+      });
+    }
 
     res.json({ order: updated });
   } catch (err) {
@@ -681,7 +700,86 @@ router.patch("/sell-requests/:id", async (req, res, next) => {
       }
     }
 
+    if (updated.customerId) {
+      const offerText = updated.offeredPrice
+        ? ` Buyback offer: ₹${updated.offeredPrice.toLocaleString("en-IN")}.`
+        : "";
+      await notifyCustomer({
+        userId: updated.customerId,
+        type: "SELL_REQUEST",
+        title: `Trade-In ${updated.requestNumber} · ${updated.status}`,
+        message: `Your ${updated.brand} ${updated.model} request status is now ${updated.status}.${offerText}`,
+        linkUrl: "/account",
+      });
+    }
+
     res.json({ sellRequest: updated });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Service Bookings
+router.get("/service-bookings", async (_req, res, next) => {
+  try {
+    const bookings = await prisma.serviceBooking.findMany({
+      orderBy: { createdAt: "desc" },
+    });
+    res.json({ bookings });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.patch("/service-bookings/:id", async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const body = req.body;
+    const existing = await prisma.serviceBooking.findUnique({ where: { id } });
+    if (!existing) {
+      res.status(404).json({ error: "Service booking not found" });
+      return;
+    }
+
+    const updated = await prisma.serviceBooking.update({
+      where: { id },
+      data: {
+        status: body.status ?? existing.status,
+        technicianName: body.technicianName !== undefined ? body.technicianName : existing.technicianName,
+        technicianPhone: body.technicianPhone !== undefined ? body.technicianPhone : existing.technicianPhone,
+        estimatedArrival: body.estimatedArrival !== undefined ? body.estimatedArrival : existing.estimatedArrival,
+        adminNotes: body.adminNotes !== undefined ? body.adminNotes : existing.adminNotes,
+      },
+    });
+
+    if (updated.customerId) {
+      let title = `Service ${updated.bookingNumber} · ${updated.status}`;
+      let msg = `Your ${updated.serviceType} booking status is ${updated.status}.`;
+
+      if (updated.status === "TECHNICIAN_UNAVAILABLE") {
+        title = `Technician Unavailable · ${updated.bookingNumber}`;
+        msg = updated.adminNotes
+          ? `Technician is currently unavailable: ${updated.adminNotes}`
+          : `Our technician is currently unavailable for the requested slot. Please check your account or call +91 97697 77115 to reschedule.`;
+      } else if (updated.status === "ON_THE_WAY" || updated.status === "TECHNICIAN_ASSIGNED") {
+        const tech = updated.technicianName ? `${updated.technicianName}` : "Our technician";
+        const eta = updated.estimatedArrival ? ` and will reach your destination at ${updated.estimatedArrival}` : "";
+        title = `Technician Update · ${updated.bookingNumber}`;
+        msg = `${tech} is ${updated.status === "ON_THE_WAY" ? "on the way" : "assigned"}${eta}.${updated.technicianPhone ? ` Contact: ${updated.technicianPhone}` : ""}`;
+      } else if (updated.estimatedArrival) {
+        msg = `Status: ${updated.status}. Expected arrival: ${updated.estimatedArrival}.`;
+      }
+
+      await notifyCustomer({
+        userId: updated.customerId,
+        type: "SERVICE_BOOKING",
+        title,
+        message: msg,
+        linkUrl: "/account",
+      });
+    }
+
+    res.json({ booking: updated });
   } catch (err) {
     next(err);
   }

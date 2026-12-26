@@ -16,6 +16,17 @@ const CATEGORY_HIGHLIGHTS: Record<string, string[]> = {
   accessories: ["100% Genuine Brand Gear", "RTX GPUs & Mechanical Keys", "Official India Warranty"],
 };
 
+const RGB_KEY_ZONES = [
+  { label: "ROG Red", color: "#FF0040" },
+  { label: "Solar Orange", color: "#FF7A00" },
+  { label: "Volt Yellow", color: "#FFE600" },
+  { label: "Cyber Green", color: "#00FF87" },
+  { label: "Aqua Cyan", color: "#00F5FF" },
+  { label: "Hyper Blue", color: "#2563EB" },
+  { label: "Aura Violet", color: "#A855F7" },
+  { label: "Neon Magenta", color: "#FF007F" },
+];
+
 interface CategoryInfo {
   id: string;
   name: string;
@@ -53,6 +64,7 @@ export function CategoryPage() {
   }, [slug]);
 
   const theme = getThemeByKey(category?.themeKey || slug);
+  const isGaming = theme.key === "gaming";
   const highlights = CATEGORY_HIGHLIGHTS[slug] ?? CATEGORY_HIGHLIGHTS.accessories;
 
   if (notFound) {
@@ -73,6 +85,7 @@ export function CategoryPage() {
   return (
     <div className={`min-h-screen ${theme.bgPage} ${theme.textPrimary} transition-colors duration-300`}>
       <Navbar themeKey={theme.key} />
+      {isGaming && <div className="rgb-border-bar h-1.5 w-full" />}
 
       {loading || !category ? (
         <div className="mx-auto max-w-7xl px-4 py-16">
@@ -80,8 +93,15 @@ export function CategoryPage() {
         </div>
       ) : (
         <>
-          <section className="relative overflow-hidden border-b border-current/10 py-14 sm:py-20">
-            <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${theme.heroGlow} opacity-80`} />
+          <section
+            className={`relative overflow-hidden border-b border-current/10 py-14 sm:py-20 ${
+              isGaming ? "rgb-glow-card" : ""
+            }`}
+          >
+            {!isGaming && (
+              <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${theme.heroGlow} opacity-80`} />
+            )}
+
             <div className="relative mx-auto max-w-7xl px-4">
               <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-7 space-y-5">
@@ -89,21 +109,60 @@ export function CategoryPage() {
                     className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-semibold tracking-wider ${theme.badgeBg} ${theme.badgeText}`}
                   >
                     <Sparkles className="h-3.5 w-3.5" />
-                    {theme.label}
+                    <span className={isGaming ? "rgb-keyboard-text font-extrabold" : ""}>{theme.label}</span>
                   </div>
 
-                  <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{category.name}</h1>
+                  <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+                    {isGaming ? (
+                      <>
+                        <span className="rgb-keyboard-text">RGB</span> {category.name}
+                      </>
+                    ) : (
+                      category.name
+                    )}
+                  </h1>
                   <p className={`max-w-2xl text-base sm:text-lg leading-relaxed ${theme.textSecondary}`}>
                     {category.description}
                   </p>
 
+                  {/* Mechanical Keyboard Multi-Color RGB Light Strip for Gaming */}
+                  {isGaming && (
+                    <div className="rounded-2xl border border-white/15 bg-black/55 p-3 backdrop-blur-md space-y-2 max-w-xl">
+                      <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+                        <span>Per-Key Aura RGB Spectrum Active</span>
+                        <span className="rgb-keyboard-text">Full 16.8M Color Wave</span>
+                      </div>
+                      <div className="grid grid-cols-8 gap-1.5">
+                        {RGB_KEY_ZONES.map((z) => (
+                          <div key={z.label} className="group flex flex-col items-center gap-1">
+                            <div
+                              className="h-3 w-full rounded-md transition-transform group-hover:scale-110"
+                              style={{
+                                backgroundColor: z.color,
+                                boxShadow: `0 0 14px ${z.color}`,
+                              }}
+                              title={z.label}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   <div className="flex flex-wrap gap-2.5 pt-1">
-                    {highlights.map((h) => (
+                    {highlights.map((h, idx) => (
                       <span
                         key={h}
-                        className={`inline-flex items-center gap-1.5 rounded-xl border ${theme.border} ${theme.bgCard} px-3 py-1.5 text-xs font-medium`}
+                        className={`inline-flex items-center gap-1.5 rounded-xl border ${theme.border} ${
+                          isGaming ? "bg-[#090914]/90" : theme.bgCard
+                        } px-3 py-1.5 text-xs font-medium`}
                       >
-                        <Zap className="h-3.5 w-3.5" style={{ color: theme.accent }} />
+                        <Zap
+                          className="h-3.5 w-3.5"
+                          style={{
+                            color: isGaming ? RGB_KEY_ZONES[(idx * 2) % RGB_KEY_ZONES.length].color : theme.accent,
+                          }}
+                        />
                         {h}
                       </span>
                     ))}
@@ -118,7 +177,9 @@ export function CategoryPage() {
                     </Link>
                     <Link
                       to="/request-quote"
-                      className={`inline-flex items-center gap-2 rounded-xl border ${theme.border} ${theme.bgCard} px-5 py-3 text-sm font-semibold`}
+                      className={`inline-flex items-center gap-2 rounded-xl border ${theme.border} ${
+                        isGaming ? "bg-[#090914]/90 hover:border-cyan-400/60" : theme.bgCard
+                      } px-5 py-3 text-sm font-semibold`}
                     >
                       Ask Store Expert
                     </Link>
@@ -126,7 +187,11 @@ export function CategoryPage() {
                 </div>
 
                 <div className="lg:col-span-5">
-                  <div className={`overflow-hidden rounded-3xl border ${theme.border} ${theme.bgCard} p-2 shadow-2xl`}>
+                  <div
+                    className={`overflow-hidden rounded-3xl p-2 shadow-2xl ${
+                      isGaming ? "rgb-keyboard-frame" : `border ${theme.border} ${theme.bgCard}`
+                    }`}
+                  >
                     <img
                       src={assetUrl(category.imageUrl)}
                       alt={category.name}
@@ -138,6 +203,8 @@ export function CategoryPage() {
             </div>
           </section>
 
+          {isGaming && <div className="rgb-border-bar h-1 w-full" />}
+
           <main className="mx-auto max-w-7xl px-4 py-14">
             <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
               <div>
@@ -148,13 +215,14 @@ export function CategoryPage() {
               </div>
               <div className="flex items-center gap-4 text-xs">
                 <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4" style={{ color: theme.accent }} /> Genuine Warranty
+                  <ShieldCheck className="h-4 w-4" style={{ color: isGaming ? "#00FF87" : theme.accent }} /> Genuine
+                  Warranty
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Cpu className="h-4 w-4" style={{ color: theme.accent }} /> Live Stock Synced
+                  <Cpu className="h-4 w-4" style={{ color: isGaming ? "#00F5FF" : theme.accent }} /> Live Stock Synced
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Monitor className="h-4 w-4" style={{ color: theme.accent }} /> In-Store Demo
+                  <Monitor className="h-4 w-4" style={{ color: isGaming ? "#FF007F" : theme.accent }} /> In-Store Demo
                 </span>
               </div>
             </div>

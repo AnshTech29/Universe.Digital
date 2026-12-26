@@ -147,7 +147,11 @@ router.post("/login", async (req, res, next) => {
   }
 });
 
-router.post("/logout", (_req, res) => {
+router.post("/logout", async (req, res) => {
+  const endpoint = typeof req.body?.endpoint === "string" ? req.body.endpoint : "";
+  if (endpoint) {
+    await prisma.pushSubscription.deleteMany({ where: { endpoint } }).catch(() => {});
+  }
   clearSessionCookie(res);
   res.json({ ok: true });
 });
