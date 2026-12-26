@@ -1,4 +1,21 @@
-const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+const PROD_BACKEND_URL = "https://universe-digital.onrender.com";
+
+function resolveApiBase(): string {
+  const configured = (import.meta.env.VITE_API_URL || "").trim().replace(/\/$/, "");
+  if (configured) return configured;
+
+  if (typeof window !== "undefined") {
+    const host = window.location.hostname;
+    if (host === "localhost" || host === "127.0.0.1") {
+      return "";
+    }
+    return PROD_BACKEND_URL;
+  }
+
+  return import.meta.env.PROD ? PROD_BACKEND_URL : "";
+}
+
+const API_BASE = resolveApiBase();
 
 export function apiUrl(path: string): string {
   if (path.startsWith("http://") || path.startsWith("https://")) return path;

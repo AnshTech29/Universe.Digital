@@ -24,13 +24,31 @@ function validatePostgresUrl(url: string | undefined): { valid: boolean; isPlace
   return { valid: true, isPlaceholder: false };
 }
 
+const DEFAULT_ALLOWED_ORIGINS = [
+  "https://universe-digital-gamma.vercel.app",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+];
+
+function parseAllowedOrigins(rawClientUrl: string | undefined): string[] {
+  const configured = (rawClientUrl || "")
+    .split(",")
+    .map((u) => u.trim().replace(/\/$/, ""))
+    .filter(Boolean);
+  return Array.from(new Set([...configured, ...DEFAULT_ALLOWED_ORIGINS]));
+}
+
 const dbCheck = validatePostgresUrl(process.env.DATABASE_URL);
 
 export const env = {
   port: Number(process.env.PORT || 5000),
   nodeEnv: process.env.NODE_ENV || "development",
   isProduction: process.env.NODE_ENV === "production",
-  clientUrl: process.env.CLIENT_URL || "http://localhost:5173",
+  clientUrl: process.env.CLIENT_URL || "https://universe-digital-gamma.vercel.app,http://localhost:5173",
+  allowedOrigins: parseAllowedOrigins(process.env.CLIENT_URL),
+  renderExternalUrl: (process.env.RENDER_EXTERNAL_URL || "").replace(/\/$/, ""),
+  keepAliveUrl: (process.env.KEEP_ALIVE_URL || "").trim(),
+  keepAliveIntervalMs: Math.max(10_000, Number(process.env.KEEP_ALIVE_INTERVAL_MS || 60_000)),
   databaseUrl: process.env.DATABASE_URL || "",
   dbStatus: dbCheck,
   supabaseUrl: process.env.SUPABASE_URL || "",

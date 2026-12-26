@@ -130,6 +130,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     refreshAuth();
     refreshCart();
+
+    // Keep backend connection warm every 60s while client is open
+    const healthTimer = setInterval(() => {
+      void apiFetch("/api/health", { cache: "no-store" }).catch(() => {});
+    }, 60_000);
+
+    return () => clearInterval(healthTimer);
   }, [refreshAuth, refreshCart]);
 
   // Persistent device notification sync + live SSE stream whenever logged in

@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { env } from "../config/env.js";
+import { getHealthHistory, getKeepAliveTargetUrl } from "../lib/keepAlive.js";
 import { prisma } from "../lib/prisma.js";
 import { isSupabaseStorageConfigured } from "../lib/supabase.js";
 
@@ -7,11 +8,16 @@ const router = Router();
 
 router.get("/health", async (_req, res) => {
   const supabaseConfigured = Boolean(env.supabaseUrl && env.supabaseAnonKey);
+  const uptimeSeconds = Math.floor(process.uptime());
+  const history = getHealthHistory();
 
   if (!env.dbStatus.valid) {
     res.status(200).json({
       ok: false,
       service: "universe-digital-server",
+      uptimeSeconds,
+      keepAliveTarget: getKeepAliveTargetUrl(),
+      lastKeepAlive: history[0] ?? null,
       supabaseUrl: env.supabaseUrl || null,
       supabaseKeyConnected: supabaseConfigured,
       database: "fallback_dummy_catalog",
@@ -26,6 +32,9 @@ router.get("/health", async (_req, res) => {
     res.json({
       ok: true,
       service: "universe-digital-server",
+      uptimeSeconds,
+      keepAliveTarget: getKeepAliveTargetUrl(),
+      lastKeepAlive: history[0] ?? null,
       supabaseUrl: env.supabaseUrl || null,
       supabaseKeyConnected: supabaseConfigured,
       database: "supabase_postgresql_connected",
@@ -35,6 +44,9 @@ router.get("/health", async (_req, res) => {
     res.status(503).json({
       ok: false,
       service: "universe-digital-server",
+      uptimeSeconds,
+      keepAliveTarget: getKeepAliveTargetUrl(),
+      lastKeepAlive: history[0] ?? null,
       supabaseUrl: env.supabaseUrl || null,
       supabaseKeyConnected: supabaseConfigured,
       database: "connection_failed",
@@ -42,6 +54,15 @@ router.get("/health", async (_req, res) => {
       supabaseStorage: isSupabaseStorageConfigured(),
     });
   }
+});
+
+router.get("/health/history", (_req, res) => {
+  res.json({
+    uptimeSeconds: Math.floor(process.uptime()),
+    intervalMs: env.keepAliveIntervalMs,
+    targetUrl: getKeepAliveTargetUrl(),
+    checks: getHealthHistory(),
+  });
 });
 
 export default router;
