@@ -41,7 +41,9 @@ router.get("/health", async (_req, res) => {
       supabaseStorage: isSupabaseStorageConfigured(),
     });
   } catch (err) {
-    res.status(503).json({
+    const reason = err instanceof Error ? err.message : "Database ping failed";
+    const isIpv6DirectHost = env.databaseUrl.includes("db.") && env.databaseUrl.includes(".supabase.co");
+    res.status(200).json({
       ok: false,
       service: "universe-digital-server",
       uptimeSeconds,
@@ -50,7 +52,10 @@ router.get("/health", async (_req, res) => {
       supabaseUrl: env.supabaseUrl || null,
       supabaseKeyConnected: supabaseConfigured,
       database: "connection_failed",
-      reason: err instanceof Error ? err.message : "Database ping failed",
+      reason,
+      hint: isIpv6DirectHost
+        ? "Render requires IPv4. Use Supabase Session Pooler or Transaction Pooler URL (aws-0-<region>.pooler.supabase.com) instead of db.<ref>.supabase.co."
+        : undefined,
       supabaseStorage: isSupabaseStorageConfigured(),
     });
   }

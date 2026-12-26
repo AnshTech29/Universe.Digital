@@ -25,51 +25,79 @@ export function getHealthHistory(): HealthLogEntry[] {
   return [...healthHistory];
 }
 
-export async function runHealthPing(): Promise<HealthLogEntry> {
-  const targetUrl = getKeepAliveTargetUrl();
+async function pingUrl(url: string): Promise<{ status: number; ok: boolean; database: string; latencyMs: number }> {
   const startedAt = Date.now();
-  const timestamp = new Date().toISOString();
-
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15_000);
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15_000);
-    const res = await fetch(targetUrl, {
+    const res = await fetch(url, {
       method: "GET",
       headers: { "x-keep-alive": "universe-digital-health-checker" },
       signal: controller.signal,
     });
-    clearTimeout(timeout);
-
     const latencyMs = Date.now() - startedAt;
-    let dbState = "unknown";
+    let database = "unknown";
     let ok = res.ok;
-
     try {
       const data = (await res.json()) as { ok?: boolean; database?: string };
       if (typeof data.ok === "boolean") ok = data.ok;
-      if (data.database) dbState = data.database;
+      if (data.database) database = data.database;
     } catch {
-      // non-JSON response fallback
+      // non-JSON fallback
     }
+    return { status: res.status, ok, database, latencyMs };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
 
+export async function runHealthPing(): Promise<HealthLogEntry> {
+  const targetUrl = getKeepAliveTargetUrl();
+  const localUrl = `http://127.0.0.1:${env.port}/api/health`;
+  const timestamp = new Date().toISOString();
+
+  try {
+    const res = await pingUrl(targetUrl);
     const entry: HealthLogEntry = {
       timestamp,
       targetUrl,
       status: res.status,
-      ok,
-      database: dbState,
-      latencyMs,
+      ok: res.ok,
+      database: res.database,
+      latencyMs: res.latencyMs,
     };
-
     healthHistory.unshift(entry);
     if (healthHistory.length > MAX_HISTORY) healthHistory.length = MAX_HISTORY;
 
     console.log(
-      `[HealthCheck ${timestamp}] target=${targetUrl} status=${res.status} ok=${ok} db=${dbState} latency=${latencyMs}ms`
+      `[HealthCheck ${timestamp}] target=${targetUrl} status=${res.status} ok=${res.ok} db=${res.database} latency=${res.latencyMs}ms`
     );
     return entry;
   } catch (err) {
-    const latencyMs = Date.now() - startedAt;
+    // During Render zero-downtime deploy warm-up, external URL may not route yet; try local loopback
+    if (targetUrl !== localUrl) {
+      try {
+        const localRes = await pingUrl(localUrl);
+        const entry: HealthLogEntry = {
+          timestamp,
+          targetUrl: localUrl,
+          status: localRes.status,
+          ok: localRes.ok,
+          database: localRes.database,
+          latencyMs: localRes.latencyMs,
+        };
+        healthHistory.unshift(entry);
+        if (healthHistory.length > MAX_HISTORY) healthHistory.length = MAX_HISTORY;
+
+        console.log(
+          `[HealthCheck ${timestamp}] target=${localUrl} (fallback) status=${localRes.status} ok=${localRes.ok} db=${localRes.database} latency=${localRes.latencyMs}ms`
+        );
+        return entry;
+      } catch {
+        // fall through to log original error
+      }
+    }
+
     const message = err instanceof Error ? err.message : "Health check request failed";
     const entry: HealthLogEntry = {
       timestamp,
@@ -77,16 +105,13 @@ export async function runHealthPing(): Promise<HealthLogEntry> {
       status: null,
       ok: false,
       database: "unreachable",
-      latencyMs,
+      latencyMs: 0,
       error: message,
     };
-
     healthHistory.unshift(entry);
     if (healthHistory.length > MAX_HISTORY) healthHistory.length = MAX_HISTORY;
 
-    console.warn(
-      `[HealthCheck ${timestamp}] target=${targetUrl} ok=false latency=${latencyMs}ms error="${message}"`
-    );
+    console.warn(`[HealthCheck ${timestamp}] target=${targetUrl} ok=false error="${message}"`);
     return entry;
   }
 }
@@ -99,7 +124,6 @@ export function startKeepAliveHealthChecker(): void {
     `[HealthCheck] Keep-alive scheduler active: pinging ${targetUrl} every ${Math.round(intervalMs / 1000)}s`
   );
 
-  // Initial warm-up check 5s after boot, then every 60s continuously
   setTimeout(() => {
     void runHealthPing();
   }, 5_000);
@@ -108,6 +132,5 @@ export function startKeepAliveHealthChecker(): void {
     void runHealthPing();
   }, intervalMs);
 
-  // Allow process shutdown cleanly when externally stopped
   timer.unref?.();
 }
