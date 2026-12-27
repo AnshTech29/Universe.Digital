@@ -5,7 +5,6 @@ import {
   ChevronRight,
   Heart,
   Menu,
-  Phone,
   Search,
   ShoppingCart,
   User,
@@ -114,10 +113,6 @@ export function Navbar({ themeKey = "default" }: { themeKey?: string }) {
             </span>
           </p>
           <div className="hidden sm:flex items-center gap-4">
-            <a href={SITE_CONFIG.contact.phoneHref} className="flex items-center gap-1 hover:text-[#FFC15E]">
-              <Phone className="h-3 w-3 text-[#FF9933]" />
-              {SITE_CONFIG.contact.phoneDisplay}
-            </a>
             <Link to="/track-order" className="hover:text-white">
               Track Order
             </Link>

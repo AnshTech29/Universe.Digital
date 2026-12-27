@@ -141,7 +141,7 @@ export function AccountPage() {
                       <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                       <span>
                         Technician is currently unavailable for this slot.{" "}
-                        {b.adminNotes || "Please contact +91 97697 77115 to reschedule."}
+                        {b.adminNotes || "Please contact our Bhayandar West showroom to reschedule."}
                       </span>
                     </div>
                   ) : (

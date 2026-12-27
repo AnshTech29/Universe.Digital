@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Clock, ExternalLink, HeartHandshake, MapPin, MessageCircle, Phone, Star } from "lucide-react";
+import { Clock, ExternalLink, HeartHandshake, MapPin, Star } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 
 export function Footer() {
@@ -142,22 +142,7 @@ export function Footer() {
               <Clock className="h-4 w-4 shrink-0 text-[#FF9933]" />
               <span>{SITE_CONFIG.hours.summary}</span>
             </p>
-            <p className="flex items-center gap-2.5">
-              <Phone className="h-4 w-4 shrink-0 text-[#FF9933]" />
-              <a href={SITE_CONFIG.contact.phoneHref} className="text-white hover:text-[#FFC15E]">
-                {SITE_CONFIG.contact.phoneDisplay}
-              </a>
-            </p>
             <div className="pt-2 flex flex-wrap gap-2">
-              <a
-                href={SITE_CONFIG.contact.whatsappHref}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#FF9933] px-4 py-2 text-xs font-bold text-black hover:bg-[#FFC15E]"
-              >
-                <MessageCircle className="h-3.5 w-3.5" />
-                WhatsApp Store
-              </a>
               <a
                 href={SITE_CONFIG.address.mapsUrl}
                 target="_blank"

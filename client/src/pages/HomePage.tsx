@@ -8,8 +8,6 @@ import {
   Cpu,
   HeartHandshake,
   MapPin,
-  MessageCircle,
-  Phone,
   RefreshCw,
   ShieldCheck,
   Sparkles,
@@ -516,20 +514,6 @@ export function HomePage() {
                 <p className="mt-1 text-xs text-zinc-500">{SITE_CONFIG.hours.holidayNote}</p>
               </div>
               <div className="flex flex-wrap gap-3 lg:justify-end">
-                <a
-                  href={SITE_CONFIG.contact.phoneHref}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#FF9933] px-5 py-3 text-sm font-bold text-black hover:bg-[#FFC15E]"
-                >
-                  <Phone className="h-4 w-4" /> Call {SITE_CONFIG.contact.phoneDisplay}
-                </a>
-                <a
-                  href={SITE_CONFIG.contact.whatsappHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#292929] bg-[#141414] px-5 py-3 text-sm font-semibold text-white hover:border-[#FF9933]"
-                >
-                  <MessageCircle className="h-4 w-4 text-[#FFC15E]" /> WhatsApp Store
-                </a>
                 <a
                   href={SITE_CONFIG.address.mapsUrl}
                   target="_blank"

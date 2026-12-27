@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, MessageCircle, Minus, Plus, ShoppingBag, Tag, Trash2 } from "lucide-react";
+import { ArrowRight, Minus, Plus, ShoppingBag, Tag, Trash2 } from "lucide-react";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { SITE_CONFIG } from "@/config/site";
 import { useStore } from "@/context/StoreContext";
 import { assetUrl } from "@/lib/api";
 import { formatINR } from "@/lib/utils";
@@ -128,16 +127,6 @@ export function CartPage() {
                 >
                   Proceed to Checkout <ArrowRight className="h-4 w-4" />
                 </Link>
-                <a
-                  href={`${SITE_CONFIG.contact.whatsappHref}?text=${encodeURIComponent(
-                    `Hi Universe.Digital, I have items worth ${formatINR(cartSubtotal)} in my cart. Can we discuss available store offers or negotiation?`
-                  )}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-600/15 py-3 text-xs font-semibold text-emerald-400 hover:bg-emerald-600/25"
-                >
-                  <MessageCircle className="h-4 w-4" /> Negotiate / Ask Offers on WhatsApp
-                </a>
               </div>
             </div>
           </div>

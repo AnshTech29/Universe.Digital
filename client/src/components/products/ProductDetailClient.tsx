@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { MessageCircle, Minus, Plus, ShieldCheck, ShoppingCart, Tag, Truck, Zap } from "lucide-react";
-import { SITE_CONFIG } from "@/config/site";
+import { Minus, Plus, ShieldCheck, ShoppingCart, Tag, Truck, Zap } from "lucide-react";
 import { type CategoryTheme, getThemeByKey } from "@/config/themes";
 import { useStore } from "@/context/StoreContext";
 import { assetUrl } from "@/lib/api";
@@ -66,10 +65,6 @@ export function ProductDetailClient({ product }: { product: ProductDetailData })
     setAdding(false);
     if (ok) navigate("/checkout");
   };
-
-  const whatsappMsg = encodeURIComponent(
-    `Hi Universe.Digital team, I am interested in ${product.name} (Model: ${product.modelNumber}, SKU: ${product.sku}) listed at ${formatINR(effectivePrice)}. Can we check available store offers / negotiation & pickup options?`
-  );
 
   const images =
     product.images.length > 0
@@ -202,15 +197,6 @@ export function ProductDetailClient({ product }: { product: ProductDetailData })
                 <Zap className="h-4 w-4" style={{ color: theme.accent }} />
                 Buy Now
               </button>
-
-              <a
-                href={`${SITE_CONFIG.contact.whatsappHref}?text=${whatsappMsg}`}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-600/15 px-5 py-3.5 text-sm font-semibold text-emerald-400 hover:bg-emerald-600/25"
-              >
-                <MessageCircle className="h-4 w-4" /> Ask Best Offer on WhatsApp
-              </a>
             </div>
           </div>
 

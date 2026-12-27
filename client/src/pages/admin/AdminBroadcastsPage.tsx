@@ -39,7 +39,7 @@ export function AdminBroadcastsPage() {
   const [templateName, setTemplateName] = useState("");
   const [targetSegment, setTargetSegment] = useState("all_opted_in");
   const [message, setMessage] = useState(
-    "Exciting news {{name}}! Our latest ASUS ROG & TUF gaming laptop collection has arrived at Bhayandar West. Explore powerful RTX 40-series performance and great offers. Call +91 97697 77115 for availability."
+    "Exciting news {{name}}! Our latest ASUS ROG & TUF gaming laptop collection has arrived at Bhayandar West. Explore powerful RTX 40-series performance and great offers. Visit our showroom or browse online for availability."
   );
   const [attachmentUrl, setAttachmentUrl] = useState<string | null>(null);
   const [attachmentName, setAttachmentName] = useState<string | null>(null);

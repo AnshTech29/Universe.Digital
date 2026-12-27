@@ -25,7 +25,6 @@ async function main() {
     create: {
       name: adminName,
       email: adminEmail,
-      phone: "+91 97697 77115",
       passwordHash: hashPassword(adminPassword),
       role: "ADMIN",
       emailOptIn: true,
@@ -187,7 +186,7 @@ async function main() {
       key: "announcement_bar",
       valueJson: JSON.stringify({
         enabled: true,
-        text: "ASUS Premium Store - UNIVERSE · Bhayandar West · Open Daily 10:30 AM – 10:00 PM · In-store, Kerbside & Delivery · +91 97697 77115",
+        text: "ASUS Premium Store - UNIVERSE · Bhayandar West · Open Daily 10:30 AM – 10:00 PM · In-store, Kerbside & Delivery",
       }),
     },
   });

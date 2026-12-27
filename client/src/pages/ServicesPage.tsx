@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { CheckCircle2, Cpu, HardDrive, MessageCircle, ShieldCheck, Wrench } from "lucide-react";
+import { CheckCircle2, Cpu, HardDrive, ShieldCheck, Wrench } from "lucide-react";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { SITE_CONFIG } from "@/config/site";
@@ -233,18 +233,16 @@ export function ServicesPage() {
 
         <div className="orange-glow-card rounded-3xl border border-[#FF9933]/30 p-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold">Need Instant WhatsApp Help?</h2>
+            <h2 className="text-2xl font-bold">Need Showroom Support or a Custom Quote?</h2>
             <p className="mt-1 text-sm text-zinc-300">{SITE_CONFIG.hours.summary}</p>
           </div>
           <div className="flex gap-3">
-            <a
-              href={SITE_CONFIG.contact.whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#FF9933] px-5 py-3 text-sm font-semibold text-white"
+            <Link
+              to="/contact"
+              className="rounded-xl bg-[#FF9933] px-5 py-3 text-sm font-semibold text-white"
             >
-              <MessageCircle className="h-4 w-4" /> WhatsApp Service Desk
-            </a>
+              Showroom & Contact Info
+            </Link>
             <Link
               to="/request-quote"
               className="rounded-xl border border-[#292929] bg-[#090909] px-5 py-3 text-sm font-semibold"

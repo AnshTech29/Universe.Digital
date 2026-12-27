@@ -13,7 +13,7 @@ export function PrivacyPolicyPage() {
         </p>
         <p>
           We do not sell customer data. Promotional WhatsApp and Email communications are sent strictly to customers who have provided explicit consent, and you may opt out at any time by contacting{" "}
-          {SITE_CONFIG.contact.phoneDisplay}.
+          {SITE_CONFIG.contact.email}.
         </p>
         <p className="rounded-xl border border-amber-500/30 bg-amber-950/20 p-4 text-xs text-amber-200">
           Note: Legal entity registration and grievance officer email placeholders are ready to be finalized by the business owner in Admin Settings.

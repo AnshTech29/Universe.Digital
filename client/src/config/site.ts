@@ -16,11 +16,6 @@ export const SITE_CONFIG = {
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJtTaLe62x5zsRzToVG28pt9U",
   },
   contact: {
-    phoneDisplay: "+91 97697 77115",
-    phoneLocal: "097697 77115",
-    phoneHref: "tel:+919769777115",
-    whatsappNumber: "919769777115",
-    whatsappHref: "https://wa.me/919769777115",
     websiteUrl: "https://asus-premium-store.grexa.site/",
     email: "contact@universe-digital.in",
     emailPlaceholderNotice: "Placeholder email — update in Admin Settings once verified",
@@ -30,7 +25,7 @@ export const SITE_CONFIG = {
     opensAt: "10:30 AM",
     summary: "Open daily · 10:30 AM – 10:00 PM",
     days: "Monday – Sunday",
-    holidayNote: "Public & festival hours (e.g. Christmas Day) might affect timings — call +91 97697 77115 to confirm.",
+    holidayNote: "Public & festival hours (e.g. Christmas Day) might affect timings — please check ahead before visiting.",
   },
   serviceOptions: [
     {
@@ -41,7 +36,7 @@ export const SITE_CONFIG = {
     {
       key: "kerbside",
       label: "Kerbside pickup",
-      desc: "Reserve online or via WhatsApp for quick, ready-to-collect kerbside handover.",
+      desc: "Reserve online for quick, ready-to-collect kerbside handover.",
     },
     {
       key: "delivery",
@@ -113,7 +108,7 @@ export const SITE_CONFIG = {
   faqs: [
     {
       q: "What are your showroom hours in Bhayandar West?",
-      a: "Walk-ins are welcome daily from 10:30 AM to 10:00 PM (Monday–Sunday) at Shop No. 03, Saroj Plaza, 150 Feet Rd, opposite SBI Bank. Holiday hours may vary—call +91 97697 77115 to confirm.",
+      a: "Walk-ins are welcome daily from 10:30 AM to 10:00 PM (Monday–Sunday) at Shop No. 03, Saroj Plaza, 150 Feet Rd, opposite SBI Bank. Holiday hours may vary—please check ahead before visiting.",
     },
     {
       q: "Do you offer in-store shopping, kerbside pickup, and delivery?",

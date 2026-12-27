@@ -760,7 +760,7 @@ router.patch("/service-bookings/:id", async (req, res, next) => {
         title = `Technician Unavailable · ${updated.bookingNumber}`;
         msg = updated.adminNotes
           ? `Technician is currently unavailable: ${updated.adminNotes}`
-          : `Our technician is currently unavailable for the requested slot. Please check your account or call +91 97697 77115 to reschedule.`;
+          : `Our technician is currently unavailable for the requested slot. Please check your account or contact our Bhayandar West showroom to reschedule.`;
       } else if (updated.status === "ON_THE_WAY" || updated.status === "TECHNICIAN_ASSIGNED") {
         const tech = updated.technicianName ? `${updated.technicianName}` : "Our technician";
         const eta = updated.estimatedArrival ? ` and will reach your destination at ${updated.estimatedArrival}` : "";
@@ -923,7 +923,7 @@ router.post("/broadcasts/:id/send", async (req, res, next) => {
             <p style="color:#e4e4e7;line-height:1.6;">${personalizedText.replace(/\n/g, "<br/>")}</p>
             ${campaign.attachmentUrl && campaign.attachmentType === "IMAGE" ? `<img src="${campaign.attachmentUrl}" alt="Campaign Banner" style="max-width:100%;border-radius:8px;margin-top:16px;" />` : ""}
             <hr style="border-color:#292929;margin:24px 0;" />
-            <p style="font-size:12px;color:#a1a1aa;">ASUS Premium Store - UNIVERSE (Universe.Digital) · Bhayandar West · +91 97697 77115</p>
+            <p style="font-size:12px;color:#a1a1aa;">ASUS Premium Store - UNIVERSE (Universe.Digital) · Bhayandar West</p>
           </div>
         `;
         const result = await sendEmailMessage({
